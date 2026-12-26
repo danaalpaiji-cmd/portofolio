@@ -108,7 +108,7 @@ details[open]::details-content{height:auto}
 .stage{position:relative;height:min(50vw,56svh);margin-top:36px;perspective:1700px;touch-action:pan-y;cursor:grab;user-select:none}
 .stage.drag{cursor:grabbing}
 .kartu{position:absolute;left:50%;top:0;height:100%;aspect-ratio:1.6;border-radius:28px;overflow:hidden;transform-origin:50% 50%;box-shadow:0 40px 80px -20px #15161d66;background:var(--panel);will-change:transform}
-.kartu img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.kartu svg{width:100%;height:100%;padding:5%;pointer-events:none}
 .kartu:after{content:"";position:absolute;inset:0;background:var(--bg);opacity:var(--dim,0);pointer-events:none}
 .ket{display:grid;grid-template-columns:1fr auto;gap:20px 40px;align-items:start;margin-top:32px;background:#f1f2f6;border-radius:26px;padding:28px 32px}
 .ket h3{font-size:1.5rem}
@@ -215,10 +215,10 @@ dialog .icon-btn:hover{background:var(--hot)}
 <main>
 <section class="hero" id="beranda" data-b="0">
   <h1 aria-label="Dana Alpaiji"><span aria-hidden="true"><b>Dana</b></span><span aria-hidden="true"><b>Alpaiji</b></span></h1>
-  <img class="face" src="profile-cutout.webp" width="1254" height="1254" alt="Foto Dana Alpaiji">
+  <img class="face" src="profile.jpg" width="941" height="1672" alt="Foto Dana Alpaiji">
   <div class="foot"><div class="wrap">
     <p>Mahasiswa Ekonomi Syariah Untirta. Saya menyusun anggaran, melayani pelanggan, dan membangun web dengan bantuan AI.</p>
-    <div class="acts"><a class="btn" href="#pengalaman">Lihat pengalaman</a><a class="btn alt" href="cv-terbaru.pdf" download>Unduh CV</a></div>
+    <div class="acts"><a class="btn" href="#pengalaman">Lihat pengalaman</a><a class="btn alt" href="cv.pdf" download>Unduh CV</a></div>
   </div></div>
 </section>
 
@@ -249,9 +249,33 @@ dialog .icon-btn:hover{background:var(--hot)}
   <h2>Proyek yang sudah online</h2>
   <p class="sub">Geser kartunya untuk berpindah proyek.</p>
   <div class="stage" role="group" aria-label="Gambar proyek">
-    <div class="kartu"><img src="karya1.jpg" draggable="false" alt="Tampilan website TAMARA di komputer dan HP"></div>
-    <div class="kartu"><img src="karya2.jpg" draggable="false" alt="Tampilan website IMPACT ID di komputer dan HP"></div>
-    <div class="kartu"><img src="karya3.jpg" draggable="false" alt="Tampilan website Untirta Digital Creative di komputer dan HP"></div>
+    <div class="kartu" style="background:#FFC83A"><svg role="img" aria-label="Ilustrasi proyek TAMARA" viewBox="0 0 160 120">
+              <path d="M30 46 L40 22 L120 22 L130 46 Z" fill="#111"/>
+              <path d="M30 46 Q40 58 50 46 Q60 58 70 46 Q80 58 90 46 Q100 58 110 46 Q120 58 130 46" fill="#FF5A2E" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+              <rect x="36" y="54" width="88" height="50" rx="4" fill="#fff" stroke="#111" stroke-width="4"/>
+              <rect x="50" y="68" width="24" height="36" rx="3" fill="#111"/>
+              <rect x="86" y="66" width="26" height="18" rx="3" fill="#2E8BFF" stroke="#111" stroke-width="3"/>
+              <circle cx="132" cy="92" r="14" fill="#D7FF3B" stroke="#111" stroke-width="4"/>
+              <text x="132" y="98" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="#111">$</text>
+              <path d="M16 20 L19 28 L27 30 L19 32 L16 40 L13 32 L5 30 L13 28 Z" fill="#fff"/>
+            </svg></div>
+    <div class="kartu" style="background:#FF5A2E"><svg role="img" aria-label="Ilustrasi proyek IMPACT ID" viewBox="0 0 160 120">
+              <rect x="52" y="8" width="56" height="104" rx="12" fill="#111"/>
+              <rect x="58" y="18" width="44" height="80" rx="6" fill="#fff"/>
+              <rect x="64" y="70" width="8" height="20" fill="#7B3FF2"/><rect x="76" y="58" width="8" height="32" fill="#2E8BFF"/><rect x="88" y="44" width="8" height="46" fill="#FF5A2E"/>
+              <path d="M64 50 L76 40 L86 46 L98 28" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="80" cy="105" r="3" fill="#fff"/>
+              <circle cx="128" cy="32" r="14" fill="#D7FF3B" stroke="#111" stroke-width="4"/>
+              <path d="M122 32 L127 37 L135 27" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M20 86 Q30 70 40 86 T60 86" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+            </svg></div>
+    <div class="kartu" style="background:linear-gradient(135deg,#4B1FB0,#9D3BD8 60%,#FF4FA3)"><svg role="img" aria-label="Ilustrasi proyek Website UKM UDC" viewBox="0 0 160 120">
+              <rect x="20" y="18" width="120" height="84" rx="10" fill="#111" stroke="#fff" stroke-width="3"/>
+              <rect x="20" y="18" width="120" height="18" rx="9" fill="#fff"/>
+              <circle cx="32" cy="27" r="4" fill="#FF5A2E"/><circle cx="44" cy="27" r="4" fill="#FFC83A"/><circle cx="56" cy="27" r="4" fill="#4BD87A"/>
+              <path d="M48 56 L36 68 L48 80 M112 56 L124 68 L112 80 M88 50 L72 86" fill="none" stroke="#D7FF3B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M142 6 L145 14 L153 16 L145 18 L142 26 L139 18 L131 16 L139 14 Z" fill="#FFC83A"/>
+            </svg></div>
   </div>
   <div class="ket"><div aria-live="polite" id="ket"></div><div class="nav"><button class="icon-btn" id="pk" aria-label="Proyek sebelumnya"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="icon-btn" id="pn" aria-label="Proyek berikutnya"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a class="btn" id="buka" target="_blank" rel="noopener noreferrer">Buka website</a></div></div>
 </div></section>
@@ -288,7 +312,7 @@ dialog .icon-btn:hover{background:var(--hot)}
 <section class="s" id="kontak" data-b="6"><div class="wrap"><div class="half panel-m">
   <h2>Ayo bekerja sama</h2>
   <p class="big">Saya mencari magang di bidang keuangan, administrasi, atau operasional, dan terbuka untuk proyek digital.</p>
-  <div class="acts"><a class="btn" href="mailto:danaalpaiji@gmail.com">Kirim email</a><a class="btn alt" href="cv-terbaru.pdf" download>Unduh CV</a></div>
+  <div class="acts"><a class="btn" href="mailto:danaalpaiji@gmail.com">Kirim email</a><a class="btn alt" href="cv.pdf" download>Unduh CV</a></div>
   <ul class="reach">
     <li><div><small>Email</small><a href="mailto:danaalpaiji@gmail.com">danaalpaiji@gmail.com</a></div><button class="copy" data-copy="danaalpaiji@gmail.com">Salin</button></li>
     <li><div><small>Telepon</small><a href="tel:+6283871068503">+62 838-7106-8503</a></div><button class="copy" data-copy="+6283871068503">Salin</button></li>
@@ -367,12 +391,13 @@ $('.lb-mid').onclick=e=>{if(e.target!==img)lb.close()};
 
 $$('.copy').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Tersalin'}catch{b.textContent='Gagal, salin manual'}setTimeout(()=>b.textContent='Salin',1800)});
 
-/* Musik: song1.mp3, song2.mp3, song3.mp3 */
+/* Musik: daftar yang sama dengan index.html */
+const LAGU=[{title:'Favorite Track 01',file:'song1.mp3'},{title:'Favorite Track 02',file:'song2.mp3'},{title:'Favorite Track 03',file:'song3.mp3'}];
 {const a=$('#audio'),box=$('.music'),tr=$('#track'),pl=$('#play');let n=0;
  const icon=p=>{pl.innerHTML=`<svg viewBox="0 0 24 24"><path d="${p?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4v16l13-8z'}" fill="currentColor"/></svg>`;pl.setAttribute('aria-label',p?'Jeda musik':'Putar musik');box.classList.toggle('on',p)};
- const load=()=>{a.src=`song${n+1}.mp3`;tr.textContent='Lagu '+(n+1)},start=()=>a.play().catch(e=>{if(e.name!=='AbortError'){tr.textContent='Lagu tidak ditemukan';icon(false)}});
+ const load=()=>{a.src=LAGU[n].file;tr.textContent=LAGU[n].title},start=()=>a.play().catch(e=>{if(e.name!=='AbortError'){tr.textContent='Lagu tidak ditemukan';icon(false)}});
  pl.onclick=()=>{if(a.paused){if(!a.getAttribute('src'))load();start()}else a.pause()};
- $('#next').onclick=a.onended=()=>{n=(n+1)%3;load();start()};a.onplay=()=>icon(true);a.onpause=()=>icon(false)}
+ $('#next').onclick=a.onended=()=>{n=(n+1)%LAGU.length;load();start()};a.onplay=()=>icon(true);a.onpause=()=>icon(false)}
 onScroll();lengkung();
 </script>
 
@@ -415,9 +440,23 @@ const P=[{x:.225,y:-.85,s:.94,rx:.3,rz:.13,v:.16,ry:0},{x:.235,y:-.15,s:.8,rx:.3
 
 /* Foto sebagai bidang di dalam adegan, jadi balok bisa lewat di depan dan belakangnya */
 let foto=null;
-if(window.FOTO3D){const im=new Image;im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=1254;const x=c.getContext('2d');x.drawImage(im,0,0,1254,1254);x.globalCompositeOperation='destination-in';const g=x.createLinearGradient(0,0,0,1254);g.addColorStop(.72,'#000');g.addColorStop(.98,'transparent');x.fillStyle=g;x.fillRect(0,0,1254,1254);
- const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.generateMipmaps=true;
- foto=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:t,transparent:true,toneMapped:false,alphaTest:.01}));S.add(foto);document.documentElement.classList.add('has3d');ukur();if(calm)gambar(0)};im.src=window.FOTO3D}
+function potong(im){const w=im.naturalWidth,t=im.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=t;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0);const I=x.getImageData(0,0,w,t),d=I.data,s=new Uint8Array(w*t),q=[];
+ /* warna latar tiap baris ditaksir dari tepi kiri dan kanan */
+ const tepi=(y,a)=>{const r=[0,0,0];for(let k=0;k<12;k++){const o=(y*w+a+k)*4;r[0]+=d[o]/12;r[1]+=d[o+1]/12;r[2]+=d[o+2]/12}return r},L=[],K=[];for(let y=0;y<t;y++){L.push(tepi(y,2));K.push(tepi(y,w-14))}
+ const latar=i=>{const y=i/w|0,u=(i%w)/w,o=i*4;for(let k=0;k<3;k++)if(Math.abs(d[o+k]-(L[y][k]*(1-u)+K[y][k]*u))>20)return false;return true};
+ const add=i=>{if(!s[i]&&latar(i)){s[i]=1;q.push(i)}};for(let y=0;y<t;y++){add(y*w);add(y*w+w-1)}for(let k=0;k<w;k++)add(k);
+ while(q.length){const i=q.pop(),X=i%w;if(X)add(i-1);if(X<w-1)add(i+1);if(i>=w)add(i-w);if(i<w*(t-1))add(i+w)}
+ let atas=t;for(let y=0;y<t&&atas===t;y++){let n=0;for(let X=0;X<w;X++)n+=1-s[y*w+X];if(n>w*.04)atas=y}
+ for(let y=0;y<t;y++)for(let X=0;X<w;X++){let n=0,m=0;for(let b=-2;b<=2;b++)for(let a=-2;a<=2;a++){const u=X+a,v=y+b;if(u<0||v<0||u>=w||v>=t)continue;m++;n+=1-s[v*w+u]}d[(y*w+X)*4+3]=Math.max(0,Math.min(1,(n/m-.55)*2.4))*255}
+ x.putImageData(I,0,0);const o=document.createElement('canvas'),y0=Math.max(0,atas-24);o.width=w;o.height=t-y0;o.getContext('2d').drawImage(c,0,-y0);return o}
+function pasang(src){const w=src.width,t=src.height,c=document.createElement('canvas');c.width=w;c.height=t;const x=c.getContext('2d');x.drawImage(src,0,0);x.globalCompositeOperation='destination-in';const g=x.createLinearGradient(0,0,0,t);g.addColorStop(.74,'#000');g.addColorStop(.99,'transparent');x.fillStyle=g;x.fillRect(0,0,w,t);
+ const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=8;
+ foto=new T.Mesh(new T.PlaneGeometry(w/t,1),new T.MeshBasicMaterial({map:tx,transparent:true,toneMapped:false,alphaTest:.01}));S.add(foto);document.documentElement.classList.add('has3d');if(calm)gambar(0)}
+window.potongFoto=potong;
+/* Lewat web, foto diambil dari profile.jpg. Bila file dibuka dengan klik dua kali,
+   browser melarang pembacaan piksel, jadi dipakai salinan di foto3d.js. */
+{const cadangan=()=>{if(!window.FOTO3D)return;const b=new Image;b.onload=()=>pasang(b);b.src=window.FOTO3D};
+ if(location.protocol==='file:')cadangan();else{const im=new Image;im.onload=()=>{try{pasang(potong(im))}catch{cadangan()}};im.onerror=cadangan;im.src='profile.jpg'}}
 
 let W,H,kecil,dpr=Math.min(devicePixelRatio||1,1.5),VH=2*10*Math.tan(17.5*Math.PI/180),VW;
 function ukur(){W=innerWidth;H=innerHeight;kecil=W<=860;R.setPixelRatio(dpr);R.setSize(W,H,false);C.aspect=W/H;C.updateProjectionMatrix();VW=VH*C.aspect}
@@ -457,7 +496,7 @@ function gambar(dt,now=0){
   const h0=Math.max(0,1-f)+Math.max(0,1-Math.abs(f-5)),r=b*.8+ledak+h0*(.6+now*.00012);e.set(ax[l]*r,ax[l+1]*r,ax[l+2]*r*.5);q.setFromEuler(e);
   p.set(x,y,z);sc.setScalar(c);m4.compose(p,q,sc);M.setMatrixAt(i,m4)}
  M.instanceMatrix.needsUpdate=true;
- if(foto){const h=kecil?Math.min(W*1.12,H*.6):Math.min(H*.88,W*.56),u=h/H*VH,v=calm?1:1-Math.pow(1-awal,3);foto.scale.set(u,u,1);
+ if(foto){const h=kecil?Math.min(W*1.12,H*.6):Math.min(H*.86,W*.6),u=h/H*VH,v=calm?1:1-Math.pow(1-awal,3);foto.scale.set(u,u,1);
   foto.position.set((kecil?0:.225*VW)+mx*.06,-VH/2+u/2+(kecil?.11*VH:0)+scrollY/H*VH-(1-v)*.6,0);foto.rotation.y=mx*.1;foto.material.opacity=v;foto.visible=scrollY<H*1.2}
  cv.style.opacity=1;R.render(S,C)}
 
