@@ -1,1504 +1,560 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dana Alpaiji — Portfolio</title>
-  <meta name="description" content="Portfolio Dana Alpaiji — Mahasiswa Ekonomi Syariah, AI enthusiast, dan pemimpin muda." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Caveat:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dana Alpaiji | Portofolio</title>
+<meta name="description" content="Portofolio Dana Alpaiji: Ekonomi Syariah, AI, web dan kepemimpinan.">
+<meta name="theme-color" content="#050807">
+<link rel="icon" href="profile.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Saira+Extra+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+document.documentElement.classList.add('js');
 
-  <style>
-    /* =========================================================
-       1. TOKENS
-    ========================================================= */
-    :root {
-      --bg: #0A0A0D;
-      --panel: #15161C;
-      --panel-2: #1C1D25;
-      --line: rgba(255, 255, 255, 0.07);
-      --text: #F4F4F6;
-      --muted: #9C9DAB;
+</script>
+<style>
+:root{
+  --void:#050807;--panel:#0c1311;--panel2:#121c19;--ink:#e7eeeb;--muted:#9aaba4;--line:#22302b;
+  --doom:#25c792;--doom-deep:#0b5a42;
+  --steel:linear-gradient(178deg,#fbfefd 8%,#a9b9b2 44%,#eef4f1 52%,#54645e 96%);
+  --display:"Saira Extra Condensed","Arial Narrow",sans-serif;--body:"Hanken Grotesk",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --cut:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%;background:var(--void)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;background:var(--void);color:var(--ink);font:400 17px/1.65 var(--body);overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+h1,h2,h3{font-family:var(--display);line-height:1;text-wrap:balance}
+h2{font-weight:700;font-size:clamp(3rem,7.6vw,6.6rem);line-height:.9;text-transform:uppercase;letter-spacing:-.005em;background:var(--steel);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+h3{font-weight:600;font-size:1.75rem;letter-spacing:.005em}
+p{text-wrap:pretty}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--doom);outline-offset:4px}
+::selection{background:var(--doom);color:var(--void)}
+.wrap{width:min(1280px,100% - 64px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--ink);color:var(--void);padding:10px 16px}
+.skip:focus{left:12px}
 
-      --purple: #7B3FF2;
-      --purple-2: #9D6BFF;
-      --lime: #D7FF3B;
-      --blue: #2E8BFF;
-      --orange: #FF5A2E;
-      --yellow: #FFC83A;
-      --pink: #FF4FA3;
-      --green: #4BD87A;
+/* Header */
+.top{position:sticky;top:0;z-index:30;height:72px;margin-bottom:-72px}
+.top:before{content:"";position:absolute;inset:0;background:#050807d9;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);opacity:0;transition:opacity .5s}
+.top.solid:before,.top:has(.open):before{opacity:1}
+.top .wrap{position:relative;display:flex;align-items:center;gap:26px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;font:600 1.45rem var(--display);text-decoration:none;margin-right:auto}
+.orb{width:22px;height:22px;border-radius:50%;background:var(--void);box-shadow:0 0 0 1.5px #d9fff0,0 0 14px 2px var(--doom),3px -2px 10px 1px var(--doom)}
+.links{display:flex;gap:28px}
+.links a{text-decoration:none;font-weight:500;font-size:.96rem;color:var(--muted);transition:color .3s;padding:8px 0}
+.top:not(.solid) .links a{color:#fff;text-shadow:0 0 10px #000,0 0 4px #000}
+.links a:hover,.links a.on{color:#fff}
+.links a.on{text-shadow:0 0 18px var(--doom)}
+.icon-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid #ffffff40;transition:background .3s,border-color .3s}
+.icon-btn:hover{background:#ffffff1a;border-color:#fff}
+.icon-btn svg{width:18px;height:18px}
+.menu{display:none}
+.bar{position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--doom);box-shadow:0 0 12px var(--doom);transform:scaleX(0);transform-origin:0 0}
+.music{display:flex;align-items:center;gap:8px}
+.music span{font-size:.88rem;color:var(--muted)}
+.music span:empty,.music:not(.on) #next{display:none}
+.music.on #play{border-color:var(--doom);box-shadow:0 0 18px #25c79266}
 
-      --brush: 'Permanent Marker', cursive;
-      --hand: 'Caveat', cursive;
-      --body: 'Poppins', system-ui, sans-serif;
+/* Hero */
+.hero{--hp:min(84svh,60vw);position:relative;height:100svh;min-height:620px;overflow:hidden;isolation:isolate;background:radial-gradient(circle at 50% 34%,#0b5a42 0,#06100d 34%,var(--void) 62%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2;opacity:0;transition:opacity 1.6s}
+.hero canvas.ready{opacity:1}
+h1{position:absolute;z-index:-1;left:0;right:0;bottom:calc(var(--hp)*.845);transform:translateY(50%);display:grid;grid-template-columns:1fr 1fr;gap:clamp(120px,14.5vw,300px);font-weight:700;font-size:min(16.6vw,38svh);line-height:.8;text-transform:uppercase}
+h1 span{overflow:hidden;padding:.04em 0}
+h1 span:first-child{text-align:right}
+h1 b{display:inline-block;font-weight:inherit;background:var(--steel);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .02em;animation:forge 1.5s .25s var(--ease) both}
+h1 span:first-child b{--from:60%}h1 span:last-child b{--from:-60%}
+@keyframes forge{from{transform:translateX(var(--from));opacity:0;letter-spacing:-.12em}to{letter-spacing:0}}
+.portrait{position:absolute;left:50%;bottom:0;height:var(--hp);aspect-ratio:1;translate:-50.5% 0;pointer-events:none;will-change:transform}
+.portrait img{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:grayscale(.45) brightness(.74) contrast(1.22);-webkit-mask-image:linear-gradient(#000 48%,transparent 94%);mask-image:linear-gradient(#000 48%,transparent 94%);animation:arise 1.8s var(--ease) both}
+@keyframes arise{from{opacity:0;transform:translateY(7%) scale(1.04)}}
+.hero-foot{position:absolute;left:0;right:0;bottom:0;padding:120px 0 48px;background:linear-gradient(transparent,#050807d9 62%,var(--void))}
+.hero-foot .wrap{display:flex;justify-content:space-between;align-items:end;gap:40px;animation:rise 1.2s .9s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.lead{font-size:clamp(1.08rem,1.4vw,1.25rem);line-height:1.55;max-width:31em}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.hero .acts{flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;font-weight:600;text-decoration:none;background:var(--ink);color:var(--void);clip-path:var(--cut);transition:background .35s,color .35s,transform .5s var(--ease)}
+.btn:hover{background:var(--doom)}
+.btn.ghost{background:#24332e;color:#fff}
+.btn.ghost:hover{background:var(--ink);color:var(--void)}
+.btn:focus-visible{outline:3px solid #07110e;outline-offset:-7px}
+.btn.ghost:focus-visible{outline-color:#fff}
 
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --radius: 28px;
-    }
+/* Sections */
+section.s{padding:clamp(88px,12vw,168px) 0;position:relative}
+.head{display:grid;grid-template-columns:1.25fr .75fr;gap:20px 56px;align-items:end;margin-bottom:clamp(36px,5vw,72px)}
+.head p{color:var(--muted);max-width:40ch;padding-bottom:.6em}
+.js .cine{clip-path:inset(0 0 100% 0);transform:translateY(.35em);transition:clip-path 1.3s var(--ease),transform 1.3s var(--ease)}
+.js .cine.seen{clip-path:inset(-10% -5% -10% -5%);transform:none}
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* Projects: tiap proyek memenuhi layar lalu tertimpa proyek berikutnya */
+#proyek{padding-bottom:0}
+.scene{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden;background:radial-gradient(ellipse 60% 70% at 85% 40%,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%) var(--void)}
+.scene-in{height:100%;padding:96px max(32px,(100vw - 1280px)/2) 48px;display:grid;grid-template-columns:.62fr 1.38fr;gap:clamp(28px,4vw,64px);align-items:center;transform:scale(calc(1 - var(--q,0)*.1));opacity:calc(1 - var(--q,0)*.85)}
+.scene h3{font-weight:700;font-size:clamp(3.4rem,6.4vw,6rem);line-height:.86;text-transform:uppercase}
+.scene p{margin:18px 0 12px;max-width:38ch}
+.scene small{display:block;color:var(--muted);font-size:.96rem;margin-bottom:28px}
+.shot{display:block;overflow:hidden;perspective:1100px;clip-path:polygon(28px 0,100% 0,100% calc(100% - 28px),calc(100% - 28px) 100%,0 100%,0 28px)}
+.shot img{width:100%;max-height:calc(100svh - 160px);object-fit:cover;transition:transform .9s var(--ease);transform:scale(1.03)}
 
-    html { font-size: 15px; scroll-behavior: smooth; }
-    html.lenis, html.lenis body { height: auto; }
-    .lenis.lenis-smooth { scroll-behavior: auto !important; }
-    .lenis.lenis-stopped { overflow: hidden; }
+/* About */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(44px,7vw,110px);align-items:start}
+.creed{font:500 clamp(1.7rem,3vw,2.7rem)/1.22 var(--display);margin-top:32px}
+.creed i{font-style:normal;transition:color .5s}
+.js .creed i:not(.lit){color:#5d6d67}
+.facts{margin-top:40px}
+.facts div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:13px 0;border-top:1px solid var(--line)}
+.facts dt{color:var(--muted)}.facts dd{font-weight:600}
+.skills>p{color:var(--muted);margin:8px 0 22px}
+.skill-list{display:flex;flex-wrap:wrap;gap:8px}
+.skill,.filters button{padding:10px 17px;font-weight:500;background:var(--panel2);color:var(--muted);transition:background .35s,color .35s}
+.skill:hover,.filters button:hover{color:#fff;background:#1d2c27}
+.skill[aria-pressed=true],.filters button[aria-pressed=true]{background:var(--ink);color:var(--void)}
+.proof{margin-top:24px;padding:28px 30px;min-height:200px;background:linear-gradient(140deg,#0f2a21,var(--panel) 55%);clip-path:polygon(20px 0,100% 0,100% 100%,0 100%,0 20px)}
+.proof ul{list-style:none;display:grid;gap:11px;margin-top:14px}
+.proof li{padding-left:28px;position:relative;animation:slide .7s var(--ease) both;animation-delay:calc(var(--i)*80ms)}
+.proof li:before{content:"";position:absolute;left:0;top:.5em;width:11px;height:11px;border-radius:50%;background:var(--void);box-shadow:0 0 0 1px #d9fff0,0 0 8px 1px var(--doom)}
+@keyframes slide{from{opacity:0;transform:translateX(-18px)}}
+.skills>.also{margin:20px 0 0;font-size:.97rem}
 
-    body {
-      font-family: var(--body);
-      background: var(--bg);
-      color: var(--text);
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
+/* Experience */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.time{position:relative;list-style:none;padding-left:52px}
+.time:before,.time:after{content:"";position:absolute;left:13px;top:30px;bottom:30px;width:1px;background:var(--line)}
+.time:after{background:var(--doom);box-shadow:0 0 12px var(--doom);transform:scaleY(var(--p,0));transform-origin:0 0}
+.time>li{position:relative;z-index:1;border-bottom:1px solid var(--line)}
+.time>li:before{content:"";position:absolute;left:-49px;top:33px;width:20px;height:20px;border-radius:50%;background:var(--void);box-shadow:0 0 0 1px #5d6d67;transition:box-shadow .6s}
+.time>li:has(details[open]):before,.time>li:hover:before,.time>li:has(.plain):before{box-shadow:0 0 0 1.5px #d9fff0,0 0 16px 3px var(--doom)}
+summary,.plain{list-style:none;display:grid;grid-template-columns:1fr auto 24px;gap:4px 24px;align-items:center;padding:24px 0}
+summary{cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.time h3{font-size:2.1rem;transition:transform .6s var(--ease)}
+summary:hover h3{transform:translateX(10px)}
+summary p,.plain p{color:var(--muted);margin-top:4px}
+.when{font-weight:600;color:var(--doom);white-space:nowrap}
+summary svg{width:22px;height:22px;transition:transform .5s var(--ease)}
+details[open] summary svg{transform:rotate(45deg)}
+details{interpolate-size:allow-keywords}
+details::details-content{height:0;overflow:clip;transition:height .6s var(--ease),content-visibility .6s allow-discrete}
+details[open]::details-content{height:auto}
+details ul{padding:0 0 28px 20px;max-width:72ch;color:var(--muted);display:grid;gap:7px}
 
-    img { display: block; max-width: 100%; }
-    a { color: inherit; }
-    ::selection { background: var(--lime); color: #111; }
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 99px; }
+/* Workflow: fase gerhana */
+.flow{background:linear-gradient(var(--void),#081511 50%,var(--void))}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:28px}
+.steps b{display:block;width:96px;height:96px;border-radius:50%;margin-bottom:26px;position:relative;overflow:hidden;background:radial-gradient(circle at 60% 40%,#effff8,#8fb5a6 75%);transition:box-shadow 1s}
+.steps b span{position:absolute;inset:-1px;border-radius:50%;background:#040706;font-size:0;transform:translateX(-104%);transition:transform 1.4s var(--ease)}
+.steps li.lit b span{transform:translateX(var(--x))}
+.steps li:nth-child(1){--x:-78%}.steps li:nth-child(2){--x:-56%}.steps li:nth-child(3){--x:-34%}.steps li:nth-child(4){--x:-14%}.steps li:nth-child(5){--x:0%}
+.steps li.lit:nth-child(5) b{box-shadow:0 0 0 2px #d9fff0,0 0 50px 8px var(--doom)}
+.steps p{margin-top:10px;color:var(--muted)}
 
-    /* grain texture for that printed-poster feel */
-    body::before {
-      content: '';
-      position: fixed; inset: 0;
-      pointer-events: none;
-      z-index: 9990;
-      opacity: 0.05;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
+/* Certificates & gallery */
+.certs{display:grid;grid-template-columns:repeat(2,1fr);gap:48px 36px}
+.cert{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center;text-align:left;width:100%}
+.cert .pic,.photo{overflow:hidden;background:var(--panel);display:block}
+.cert .pic{margin:0}
+.cert img{width:100%;aspect-ratio:1.414;object-fit:cover;filter:brightness(.8) saturate(.75);transition:transform 1s var(--ease),filter .6s}
+.cert:hover img,.photo:hover img,.photo:focus-visible img,.cert:focus-visible img{transform:scale(1.05);filter:none}
+.cert strong{display:block;color:var(--ink);font:600 1.65rem/1.05 var(--display)}
+.cert span{color:var(--muted);display:block;font-size:.98rem}
+.cert strong+span{margin-top:8px}
+.strip{display:flex;gap:14px;overflow-x:auto;padding:4px max(32px,(100vw - 1280px)/2) 22px;scrollbar-color:var(--doom-deep) transparent;cursor:grab}
+.strip.drag{cursor:grabbing;user-select:none}
+.strip.drag *{pointer-events:none}
+.photo{flex:none;height:clamp(260px,38vw,480px)}
+.photo img{height:100%;width:auto;max-width:none;filter:grayscale(.75) brightness(.7) contrast(1.1);transition:transform 1s var(--ease),filter .6s}
 
-    .wrap { width: min(1180px, 92%); margin: 0 auto; position: relative; }
+/* Contact */
+#kontak{overflow:hidden;isolation:isolate}
+#kontak:before{content:"";position:absolute;z-index:-1;width:min(900px,120vw);aspect-ratio:1;border-radius:50%;left:50%;top:56%;translate:-50% 0;background:var(--void);box-shadow:0 -2px 0 1px #d9fff0,0 -10px 60px 4px var(--doom),0 -30px 200px 20px var(--doom-deep)}
+.contact-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(36px,6vw,88px);align-items:end;padding-bottom:40px}
+.contact-grid>div>p{margin:20px 0 32px;max-width:46ch}
+.reach{list-style:none;background:#0c1311e6;padding:8px 28px;clip-path:polygon(20px 0,100% 0,100% 100%,0 100%,0 20px)}
+.reach li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;overflow-wrap:anywhere}
+.reach li+li{border-top:1px solid var(--line)}
+.reach small{display:block;color:var(--muted);font-size:.92rem}
+.reach a{font-weight:600;text-decoration:none}
+.reach a:hover{color:var(--doom)}
+.copy{flex:none;font-weight:600;color:var(--doom);padding:8px 0 8px 12px}
+.copy:hover{color:#fff}
+footer{background:var(--void);color:var(--muted);position:relative}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;padding:28px 0}
+footer a:hover{color:#fff}
 
-    /* =========================================================
-       2. LOADER
-    ========================================================= */
-    #loader {
-      position: fixed; inset: 0;
-      background: var(--bg);
-      z-index: 99999;
-      display: grid; place-items: center;
-      transition: clip-path 0.9s var(--ease);
-      clip-path: inset(0 0 0 0);
-    }
-    #loader.done { clip-path: inset(0 0 100% 0); }
-    .loader-inner { text-align: center; }
-    .loader-logo {
-      font-family: var(--brush);
-      font-size: clamp(3rem, 9vw, 5.5rem);
-      line-height: 1;
-      animation: wobble 1.2s var(--ease) infinite alternate;
-    }
-    .loader-logo span { color: var(--lime); }
-    .loader-bar {
-      width: 180px; height: 6px; margin: 18px auto 0;
-      background: var(--panel-2); border-radius: 99px; overflow: hidden;
-    }
-    .loader-bar i {
-      display: block; height: 100%; width: 0;
-      background: var(--lime); border-radius: 99px;
-      animation: fill 1s var(--ease) forwards;
-    }
-    @keyframes fill { to { width: 100%; } }
-    @keyframes wobble { from { transform: rotate(-2deg); } to { transform: rotate(2deg) scale(1.03); } }
+/* Lightbox */
+dialog{border:0;padding:0;background:transparent;color:#fff;max-width:none;max-height:none;width:100vw;height:100dvh;margin:0}
+dialog::backdrop{background:#030504f5}
+dialog[open]{display:grid;grid-template-rows:auto 1fr auto;animation:rise .5s var(--ease)}
+.lb-top,.lb-bot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px}
+.lb-mid{min-height:0;display:grid;place-items:center;padding:0 24px}
+.lb-mid img{max-width:100%;max-height:100%;min-height:0;object-fit:contain}
+.lb-nav{display:flex;gap:10px}
+::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
 
-    /* =========================================================
-       3. CURSOR
-    ========================================================= */
-    .cursor {
-      position: fixed; top: 0; left: 0;
-      width: 34px; height: 34px;
-      border: 1.5px solid var(--lime);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 9998;
-      transform: translate3d(-100px, -100px, 0);
-      transition: width .3s var(--ease), height .3s var(--ease), background .3s, border-color .3s;
-      mix-blend-mode: difference;
-    }
-    .cursor.hover { width: 64px; height: 64px; background: var(--lime); border-color: var(--lime); }
-    .cursor-dot {
-      position: fixed; top: 0; left: 0;
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--lime);
-      pointer-events: none; z-index: 9999;
-      transform: translate3d(-100px, -100px, 0);
-    }
-    @media (pointer: coarse) { .cursor, .cursor-dot { display: none; } }
-
-    /* =========================================================
-       4. NAVBAR
-    ========================================================= */
-    #navbar {
-      position: fixed; top: 0; left: 0; right: 0;
-      z-index: 1000;
-      padding: 18px 0;
-      transition: padding .4s var(--ease), background .4s, backdrop-filter .4s, transform .5s var(--ease);
-    }
-    #navbar.scrolled {
-      padding: 10px 0;
-      background: rgba(10, 10, 13, 0.72);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--line);
-    }
-    #navbar.hide { transform: translateY(-110%); }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .logo {
-      font-family: var(--brush);
-      font-size: 1.7rem;
-      text-decoration: none;
-      letter-spacing: 1px;
-    }
-    .logo span { color: var(--lime); }
-    .nav-right { display: flex; align-items: center; gap: 28px; }
-    .nav-links { display: flex; gap: 26px; list-style: none; }
-    .nav-links a {
-      font-size: 0.86rem; font-weight: 500;
-      text-decoration: none;
-      position: relative;
-      padding: 4px 0;
-      transition: color .3s;
-    }
-    .nav-links a::after {
-      content: '';
-      position: absolute; left: 0; bottom: -3px;
-      width: 100%; height: 2px;
-      background: var(--lime);
-      border-radius: 2px;
-      transform: scaleX(0);
-      transform-origin: right;
-      transition: transform .45s var(--ease);
-    }
-    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); transform-origin: left; }
-    .nav-links a.active { color: var(--lime); }
-
-    .menu-btn {
-      width: 50px; height: 50px;
-      border-radius: 50%;
-      background: var(--purple);
-      border: none; cursor: pointer;
-      display: grid; place-items: center;
-      position: relative; z-index: 1002;
-      transition: transform .4s var(--ease), background .3s;
-      box-shadow: 0 0 0 0 rgba(123, 63, 242, .5);
-    }
-    .menu-btn:hover { transform: scale(1.08); box-shadow: 0 0 0 8px rgba(123, 63, 242, .18); }
-    .menu-btn span { display: block; width: 18px; height: 2px; background: #fff; border-radius: 2px; transition: transform .4s var(--ease), opacity .3s; }
-    .menu-btn span + span { margin-top: 4px; }
-    .menu-btn > div { display: flex; flex-direction: column; }
-    .menu-btn.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
-    .menu-btn.open span:nth-child(2) { opacity: 0; }
-    .menu-btn.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-
-    .fullmenu {
-      position: fixed; inset: 0;
-      background: var(--purple);
-      z-index: 1001;
-      display: flex; flex-direction: column; justify-content: center;
-      padding: 0 8%;
-      clip-path: circle(0% at calc(100% - 60px) 44px);
-      transition: clip-path .8s var(--ease);
-    }
-    .fullmenu.open { clip-path: circle(150% at calc(100% - 60px) 44px); }
-    .fullmenu a {
-      font-family: var(--brush);
-      font-size: clamp(2rem, 6vw, 4rem);
-      text-decoration: none;
-      line-height: 1.25;
-      width: fit-content;
-      opacity: 0; transform: translateY(30px);
-      transition: opacity .5s var(--ease), transform .6s var(--ease), color .25s;
-    }
-    .fullmenu.open a { opacity: 1; transform: none; }
-    .fullmenu a:hover { color: var(--lime); }
-
-    /* =========================================================
-       5. COMMON
-    ========================================================= */
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: clamp(24px, 4vw, 44px);
-      position: relative;
-      margin-bottom: 22px;
-    }
-    .title {
-      font-family: var(--brush);
-      font-size: clamp(1.8rem, 3.4vw, 2.6rem);
-      line-height: 1.05;
-      letter-spacing: 1px;
-      display: inline-flex; align-items: center; gap: 12px;
-    }
-    .title .squig { width: 52px; height: 16px; }
-    .head-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 26px; flex-wrap: wrap; }
-    .link-arrow {
-      font-size: 0.85rem; font-weight: 500;
-      color: var(--lime);
-      text-decoration: none;
-      display: inline-flex; align-items: center; gap: 10px;
-    }
-    .link-arrow .arr { transition: transform .4s var(--ease); }
-    .link-arrow:hover .arr { transform: translateX(6px); }
-    .circle-ic {
-      width: 22px; height: 22px; border-radius: 50%;
-      border: 1.5px solid currentColor;
-      display: inline-grid; place-items: center;
-      font-size: .6rem;
-    }
-
-    .btn {
-      font-family: var(--body);
-      font-size: 0.9rem; font-weight: 600;
-      padding: 15px 30px;
-      border-radius: 99px;
-      text-decoration: none;
-      display: inline-flex; align-items: center; gap: 12px;
-      cursor: pointer;
-      border: 2px solid transparent;
-      transition: background .35s, color .35s, border-color .35s, box-shadow .35s;
-      will-change: transform;
-    }
-    .btn-lime { background: var(--lime); color: #111; }
-    .btn-lime:hover { box-shadow: 0 10px 34px rgba(215, 255, 59, .35); }
-    .btn-ghost { border-color: var(--purple-2); color: var(--text); }
-    .btn-ghost:hover { background: var(--purple); border-color: var(--purple); }
-    .btn svg { width: 14px; height: 14px; }
-
-    /* reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(40px);
-      transition: opacity 1s var(--ease), transform 1s var(--ease);
-      transition-delay: var(--d, 0s);
-    }
-    .reveal.in { opacity: 1; transform: none; }
-    .reveal-pop { opacity: 0; transform: scale(.85) rotate(-3deg); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
-    .reveal-pop.in { opacity: 1; transform: none; }
-
-    /* doodles */
-    .doodle { position: absolute; pointer-events: none; }
-    .float-a { animation: floatA 5s ease-in-out infinite; }
-    .float-b { animation: floatB 6s ease-in-out infinite; }
-    .spin { animation: spin 14s linear infinite; }
-    @keyframes floatA { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-12px) rotate(6deg); } }
-    @keyframes floatB { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(10px) rotate(-8deg); } }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* =========================================================
-       6. HERO
-    ========================================================= */
-    #hero {
-      min-height: 100vh;
-      position: relative;
-      overflow: hidden;
-      padding: 120px 0 40px;
-      display: flex; align-items: center;
-    }
-    .blob { position: absolute; pointer-events: none; z-index: 0; }
-    .blob-purple { top: -120px; left: -110px; width: 420px; }
-    .blob-blue { bottom: 40px; left: -120px; width: 330px; }
-    .blob-orange { top: 70px; right: -150px; width: 360px; }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      align-items: center;
-      gap: 30px;
-      position: relative; z-index: 2;
-    }
-    .hey {
-      font-family: var(--hand);
-      font-size: 2rem;
-      display: inline-flex; align-items: center; gap: 6px;
-      transform: rotate(-6deg);
-      margin-bottom: 2px;
-    }
-    .hey svg { width: 40px; height: 26px; }
-    .im { font-family: var(--brush); font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1; display: block; }
-    .hero-name {
-      font-family: var(--brush);
-      font-size: clamp(4.2rem, 12vw, 9rem);
-      line-height: .9;
-      letter-spacing: 2px;
-      position: relative;
-      display: inline-block;
-    }
-    .hero-name .ch { display: inline-block; transform: translateY(110%) rotate(8deg); opacity: 0; transition: transform .9s var(--ease), opacity .9s var(--ease); }
-    .loaded .hero-name .ch { transform: none; opacity: 1; }
-    .hero-name .crown { position: absolute; top: -34px; right: -20px; width: 52px; }
-    .surname {
-      font-family: var(--hand);
-      color: var(--lime);
-      font-size: clamp(1.8rem, 3.4vw, 2.6rem);
-      display: inline-block;
-      transform: rotate(-4deg);
-      margin-left: 8px;
-    }
-    .underline { width: min(430px, 90%); height: 28px; display: block; margin: 2px 0 20px; }
-    .underline path { stroke-dasharray: 520; stroke-dashoffset: 520; transition: stroke-dashoffset 1.2s var(--ease) .7s; }
-    .loaded .underline path { stroke-dashoffset: 0; }
-
-    .roles { font-size: clamp(0.95rem, 1.5vw, 1.15rem); font-weight: 500; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-bottom: 30px; }
-    .roles .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); }
-    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
-
-    .hero-visual { position: relative; display: grid; place-items: center; min-height: 480px; }
-    .portrait-bg {
-      position: absolute;
-      width: 88%; aspect-ratio: 1;
-      background: var(--purple);
-      border-radius: 46% 54% 58% 42% / 46% 44% 56% 54%;
-      animation: morph 10s ease-in-out infinite;
-    }
-    .portrait {
-      position: relative;
-      width: 76%; aspect-ratio: 4/5;
-      border-radius: 44% 56% 48% 52% / 40% 42% 58% 60%;
-      overflow: hidden;
-      border: 4px solid var(--text);
-      box-shadow: 10px 12px 0 var(--lime);
-      animation: morph2 12s ease-in-out infinite;
-      background: var(--panel-2);
-    }
-    .portrait img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); }
-    @keyframes morph {
-      0%,100% { border-radius: 46% 54% 58% 42% / 46% 44% 56% 54%; }
-      50% { border-radius: 58% 42% 44% 56% / 54% 58% 42% 46%; }
-    }
-    @keyframes morph2 {
-      0%,100% { border-radius: 44% 56% 48% 52% / 40% 42% 58% 60%; }
-      50% { border-radius: 52% 48% 56% 44% / 48% 40% 60% 52%; }
-    }
-    .bubble {
-      position: absolute; top: 2%; left: -4%;
-      background: var(--blue);
-      color: #fff;
-      font-family: var(--brush);
-      font-size: 0.95rem;
-      line-height: 1.15;
-      text-align: center;
-      padding: 18px 20px;
-      border-radius: 50%;
-      width: 150px; height: 120px;
-      display: grid; place-items: center;
-      transform: rotate(-10deg);
-      z-index: 3;
-    }
-    .bubble::after {
-      content: '';
-      position: absolute; bottom: -8px; right: 26px;
-      border: 14px solid transparent;
-      border-top-color: var(--blue);
-      transform: rotate(-30deg);
-    }
-    .badge-gpa {
-      position: absolute; bottom: 8%; right: 0;
-      background: var(--text); color: #111;
-      border-radius: 18px;
-      padding: 10px 16px;
-      font-weight: 700; font-size: .85rem;
-      transform: rotate(6deg);
-      box-shadow: 6px 6px 0 var(--orange);
-      z-index: 3;
-    }
-    .badge-gpa b { font-family: var(--brush); font-size: 1.3rem; font-weight: 400; color: var(--purple); }
-    .scroll-down {
-      position: absolute; bottom: 26px; left: 50%;
-      transform: translateX(-50%);
-      display: flex; align-items: center; gap: 10px;
-      font-size: .78rem; color: var(--muted);
-      z-index: 3; text-decoration: none;
-    }
-    .mouse { width: 18px; height: 28px; border: 1.5px solid var(--muted); border-radius: 12px; position: relative; }
-    .mouse::after { content: ''; position: absolute; left: 50%; top: 5px; width: 3px; height: 6px; margin-left: -1.5px; background: var(--lime); border-radius: 2px; animation: scrollDot 1.6s var(--ease) infinite; }
-    @keyframes scrollDot { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(10px); } }
-
-    /* =========================================================
-       7. HIGHLIGHT (SHOWREEL STYLE)
-    ========================================================= */
-    .highlight { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 34px; align-items: center; }
-    .highlight p { color: var(--muted); line-height: 1.7; font-size: .95rem; margin: 14px 0 22px; max-width: 320px; }
-    .reel {
-      position: relative;
-      aspect-ratio: 16/7;
-      border-radius: 22px;
-      overflow: hidden;
-      cursor: pointer;
-      background: linear-gradient(135deg, #3B1F86, #A53BD8 55%, #FF5A7A);
-    }
-    .reel img {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%; object-fit: cover;
-      opacity: 0;
-      transform: scale(1.12);
-      transition: opacity 1.2s ease, transform 6s linear;
-    }
-    .reel img.on { opacity: 1; transform: scale(1); }
-    .reel::after {
-      content: '';
-      position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(60, 20, 140, .25), rgba(30, 10, 60, .6));
-      mix-blend-mode: multiply;
-    }
-    .play {
-      position: absolute; top: 50%; left: 50%;
-      width: 74px; height: 74px;
-      margin: -37px 0 0 -37px;
-      border-radius: 50%;
-      background: var(--lime);
-      display: grid; place-items: center;
-      z-index: 2;
-      transition: transform .5s var(--ease);
-    }
-    .play::before {
-      content: ''; position: absolute; inset: -10px;
-      border-radius: 50%;
-      border: 2px solid var(--lime);
-      animation: ping 2s var(--ease) infinite;
-    }
-    @keyframes ping { 0% { transform: scale(.8); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
-    .play svg { width: 26px; height: 26px; margin-left: 4px; }
-    .reel:hover .play { transform: scale(1.12); }
-    .reel-dots { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 2; }
-    .reel-dots i { width: 7px; height: 7px; border-radius: 99px; background: rgba(255,255,255,.4); transition: width .5s var(--ease), background .3s; }
-    .reel-dots i.on { width: 22px; background: var(--lime); }
-
-    /* =========================================================
-       8. EXPERIENCE CARDS (FEATURED PROJECTS STYLE)
-    ========================================================= */
-    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-    .card {
-      background: var(--panel-2);
-      border-radius: 20px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: opacity 1s var(--ease), transform .7s var(--ease), box-shadow .6s var(--ease);
-      transition-delay: var(--d, 0s);
-      border: 1px solid var(--line);
-    }
-    .card:hover { transform: translateY(-8px) rotate(-1deg); box-shadow: 0 20px 40px rgba(0,0,0,.45); }
-    .card:nth-child(even):hover { transform: translateY(-8px) rotate(1deg); }
-    .card-thumb { aspect-ratio: 4/3; position: relative; overflow: hidden; display: grid; place-items: center; }
-    .card-thumb svg { width: 78%; height: 78%; transition: transform .8s var(--ease); }
-    .card:hover .card-thumb svg { transform: scale(1.08) rotate(-2deg); }
-    .card-body { padding: 16px 18px 18px; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
-    .card-title { font-weight: 700; font-size: .88rem; text-transform: uppercase; letter-spacing: .3px; line-height: 1.3; }
-    .card-cat { font-size: .74rem; color: var(--muted); margin-top: 4px; }
-    .card-arrow { font-size: 1rem; transition: transform .5s var(--ease), color .3s; flex-shrink: 0; }
-    .card:hover .card-arrow { transform: translate(3px, -3px); color: var(--lime); }
-    .card .detail { display: none; }
-
-    /* modal */
-    #modal {
-      position: fixed; inset: 0;
-      z-index: 9996;
-      display: grid; place-items: center;
-      padding: 20px;
-      background: rgba(5, 5, 8, .75);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      opacity: 0; pointer-events: none;
-      transition: opacity .4s var(--ease);
-    }
-    #modal.open { opacity: 1; pointer-events: all; }
-    .modal-box {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 26px;
-      padding: 34px;
-      width: min(560px, 100%);
-      max-height: 86vh; overflow: auto;
-      transform: translateY(30px) scale(.96);
-      transition: transform .5s var(--ease);
-      position: relative;
-    }
-    #modal.open .modal-box { transform: none; }
-    .modal-box h3 { font-family: var(--brush); font-size: 1.7rem; font-weight: 400; margin-bottom: 8px; line-height: 1.15; }
-    .modal-box .role { display: inline-block; background: var(--lime); color: #111; font-weight: 600; font-size: .78rem; padding: 4px 12px; border-radius: 99px; margin: 6px 0; }
-    .modal-box .date { color: var(--muted); font-size: .8rem; margin-bottom: 12px; }
-    .modal-box ul { list-style: none; display: grid; gap: 8px; margin-bottom: 10px; }
-    .modal-box li { color: #CFD0DA; font-size: .9rem; line-height: 1.6; padding-left: 22px; position: relative; }
-    .modal-box li::before { content: ''; position: absolute; left: 2px; top: 8px; width: 9px; height: 9px; border-radius: 2px; background: var(--lime); transform: rotate(45deg); }
-
-    /* svg icons */
-    .ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
-    .ic-fill { fill: currentColor; stroke: none; }
-    .circle-ic .ic { width: 11px; height: 11px; }
-    .circle-ic .ic-fill { margin-left: 1px; }
-    .card-arrow .ic { width: 18px; height: 18px; display: block; }
-    .pill .ic { width: 13px; height: 13px; color: var(--lime); }
-    .close-btn { display: grid; place-items: center; }
-    .close-btn .ic { width: 18px; height: 18px; }
-    .link-arrow .arr .ic { width: 16px; height: 16px; }
-    .link-arrow .circle-ic .ic { width: 11px; height: 11px; }
-
-    /* margin doodles (di luar panel, seperti referensi) */
-    .side-doodle { position: absolute; pointer-events: none; z-index: 2; }
-    @media (max-width: 1280px) { .side-doodle { display: none; } }
-
-    /* projects (featured) */
-    .proj-link { text-decoration: none; display: block; }
-    .proj-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
-    .proj-chips span { font-size: .64rem; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: rgba(255,255,255,.06); color: #CFD0DA; border: 1px solid var(--line); }
-    .close-btn {
-      position: absolute; top: 16px; right: 16px;
-      width: 40px; height: 40px; border-radius: 50%;
-      border: none; background: var(--purple); color: #fff;
-      font-size: 1.3rem; cursor: pointer;
-      transition: transform .4s var(--ease);
-    }
-    .close-btn:hover { transform: rotate(90deg); }
-
-    /* =========================================================
-       9. SKILLS
-    ========================================================= */
-    .skills { display: flex; align-items: center; gap: 34px; flex-wrap: wrap; }
-    .skills .title { flex-shrink: 0; }
-    .skill-row { display: flex; flex-wrap: wrap; gap: 22px 26px; flex: 1; justify-content: space-between; }
-    .skill { text-align: center; width: 84px; }
-    .skill-ic {
-      width: 58px; height: 58px; margin: 0 auto 10px;
-      border-radius: 14px;
-      border: 2px solid var(--c);
-      background: color-mix(in srgb, var(--c) 14%, #0e0e12);
-      color: var(--c);
-      display: grid; place-items: center;
-      font-weight: 700; font-size: 1.15rem;
-      transition: transform .6s var(--ease), background .4s, color .4s;
-    }
-    .skill:hover .skill-ic { transform: translateY(-6px) rotate(-8deg) scale(1.08); background: var(--c); color: #111; }
-    .skill span { font-size: .74rem; color: #CFD0DA; line-height: 1.3; display: block; }
-
-    .marquee { overflow: hidden; margin-top: 30px; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-    .marquee-track { display: flex; gap: 14px; width: max-content; animation: marquee 30s linear infinite; }
-    .marquee:hover .marquee-track { animation-play-state: paused; }
-    @keyframes marquee { to { transform: translateX(-50%); } }
-    .pill {
-      padding: 10px 20px;
-      border-radius: 99px;
-      border: 1.5px solid var(--line);
-      background: var(--panel-2);
-      font-size: .85rem; font-weight: 500;
-      white-space: nowrap;
-      display: inline-flex; align-items: center; gap: 8px;
-    }
-    .pill i { font-style: normal; color: var(--lime); }
-
-    /* =========================================================
-       10. ABOUT
-    ========================================================= */
-    .about { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px; align-items: center; }
-    .about-card {
-      background: var(--lime);
-      border-radius: 22px;
-      aspect-ratio: 5/4;
-      position: relative;
-      overflow: hidden;
-      color: #111;
-    }
-    .about-card img {
-      position: absolute; right: 0; bottom: 0;
-      width: 62%; height: 92%;
-      object-fit: cover;
-      border-radius: 140px 140px 0 0;
-      border: 3px solid #111;
-      border-bottom: none;
-      filter: grayscale(1) contrast(1.15);
-      transition: filter .8s var(--ease), transform .8s var(--ease);
-    }
-    .about-card:hover img { filter: none; transform: scale(1.03); }
-    .about-words {
-      position: absolute; top: 22px; left: 22px;
-      font-family: var(--brush);
-      font-size: clamp(1rem, 1.8vw, 1.35rem);
-      line-height: 1.15;
-      transform: rotate(-10deg);
-      z-index: 2;
-    }
-    .about-card .crown2 { position: absolute; top: 14px; right: 18px; width: 40px; z-index: 2; }
-    .about p { color: #CFD0DA; line-height: 1.8; font-size: .95rem; margin: 14px 0 0; }
-    .about p strong { color: var(--lime); font-weight: 600; }
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 24px 0; }
-    .stat { background: var(--panel-2); border: 1px solid var(--line); border-radius: 18px; padding: 16px; transition: transform .5s var(--ease), border-color .3s; }
-    .stat:hover { transform: translateY(-5px); border-color: var(--purple-2); }
-    .stat-num { font-family: var(--brush); font-size: 1.8rem; line-height: 1; }
-    .stat-num em { font-style: normal; color: var(--lime); font-size: 1.1rem; }
-    .stat-lbl { font-size: .72rem; color: var(--muted); margin-top: 6px; }
-
-    /* =========================================================
-       11. CERTIFICATES
-    ========================================================= */
-    .certs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-    .cert { background: var(--panel-2); border-radius: 20px; overflow: hidden; border: 1px solid var(--line); cursor: pointer; transition: opacity 1s var(--ease), transform .7s var(--ease), border-color .3s; transition-delay: var(--d, 0s); }
-    .cert:hover { transform: translateY(-8px); border-color: var(--lime); }
-    .cert-img { aspect-ratio: 16/11; overflow: hidden; background: #101015; }
-    .cert-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
-    .cert:hover .cert-img img { transform: scale(1.08); }
-    .cert-body { padding: 16px 18px 18px; }
-    .cert-tag { font-size: .66rem; font-weight: 600; letter-spacing: 1px; color: var(--lime); text-transform: uppercase; }
-    .cert-title { font-weight: 700; font-size: .9rem; margin: 6px 0 4px; line-height: 1.35; }
-    .cert-desc { font-size: .78rem; color: var(--muted); line-height: 1.5; }
-
-    /* =========================================================
-       12. GALLERY
-    ========================================================= */
-    .gallery { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 150px; gap: 14px; }
-    .g-item { border-radius: 18px; overflow: hidden; position: relative; cursor: pointer; background: var(--panel-2); }
-    .g-item:nth-child(1) { grid-column: span 3; grid-row: span 2; }
-    .g-item:nth-child(2) { grid-column: span 3; }
-    .g-item:nth-child(3) { grid-column: span 3; }
-    .g-item:nth-child(4), .g-item:nth-child(5), .g-item:nth-child(6) { grid-column: span 2; grid-row: span 1; }
-    .g-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease), filter .6s; }
-    .g-item::after {
-      content: '';
-      background: var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center / 18px no-repeat;
-      position: absolute; right: 14px; bottom: 14px;
-      width: 40px; height: 40px; border-radius: 50%;
-      background: var(--lime); color: #111;
-      display: grid; place-items: center; font-weight: 700;
-      transform: scale(0) rotate(-90deg);
-      transition: transform .5s var(--ease);
-    }
-    .g-item:hover::after { transform: none; }
-    .g-item:hover img { transform: scale(1.08); }
-
-    #lightbox {
-      position: fixed; inset: 0;
-      background: rgba(5, 5, 8, .9);
-      z-index: 9997;
-      display: grid; place-items: center;
-      opacity: 0; pointer-events: none;
-      transition: opacity .4s var(--ease);
-    }
-    #lightbox.open { opacity: 1; pointer-events: all; }
-    #lightbox img {
-      max-width: 90vw; max-height: 84vh;
-      border-radius: 18px;
-      border: 3px solid var(--text);
-      transform: scale(.92);
-      transition: transform .5s var(--ease);
-    }
-    #lightbox.open img { transform: none; }
-    #lightbox .close-btn { top: 22px; right: 22px; }
-
-    /* =========================================================
-       13. CONTACT
-    ========================================================= */
-    .contact { display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 32px; align-items: center; }
-    .cta {
-      font-family: var(--brush);
-      font-size: clamp(1.8rem, 3.4vw, 2.7rem);
-      line-height: 1.15;
-    }
-    .cta .circled { position: relative; color: var(--lime); display: inline-block; padding: 0 10px; }
-    .cta .circled svg { position: absolute; inset: -10px -6px; width: calc(100% + 12px); height: calc(100% + 20px); }
-    .cta .circled svg path { stroke-dasharray: 600; stroke-dashoffset: 600; transition: stroke-dashoffset 1.4s var(--ease) .3s; }
-    .in .cta .circled svg path, .cta.in .circled svg path { stroke-dashoffset: 0; }
-    .vline { width: 1px; height: 90px; background: var(--line); }
-    .c-list { display: grid; gap: 14px; }
-    .c-item { display: flex; align-items: center; gap: 14px; font-size: .9rem; text-decoration: none; transition: color .3s; }
-    a.c-item:hover { color: var(--lime); }
-    .c-item svg { width: 20px; height: 20px; flex-shrink: 0; stroke: currentColor; }
-    .socials { display: flex; gap: 12px; }
-    .soc {
-      width: 48px; height: 48px; border-radius: 50%;
-      border: 1.5px solid rgba(255,255,255,.25);
-      display: grid; place-items: center;
-      text-decoration: none;
-      transition: background .35s, border-color .35s, color .35s, transform .5s var(--ease);
-    }
-    .soc:hover { background: var(--lime); border-color: var(--lime); color: #111; transform: translateY(-4px) rotate(-8deg); }
-    .soc svg { width: 18px; height: 18px; }
-    .mascot { position: absolute; right: -14px; bottom: -30px; width: 120px; }
-
-    footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 26px 0 100px; }
-    footer b { font-family: var(--brush); font-weight: 400; color: var(--text); }
-
-    /* =========================================================
-       14. MUSIC WIDGET
-    ========================================================= */
-    #music {
-      position: fixed; bottom: 18px; left: 18px;
-      z-index: 9995;
-      display: flex; align-items: center; gap: 12px;
-      background: rgba(21, 22, 28, .85);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--line);
-      border-radius: 99px;
-      padding: 8px 10px 8px 8px;
-      width: 290px;
-      transition: transform .5s var(--ease);
-    }
-    #music:hover { transform: translateY(-4px); }
-    .disk {
-      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
-      background: radial-gradient(circle, var(--lime) 0 22%, #111 24% 30%, #2a2a33 32% 60%, #111 62%);
-      animation: spin 4s linear infinite paused;
-    }
-    .disk.playing { animation-play-state: running; }
-    .m-info { flex: 1; overflow: hidden; }
-    .m-title { font-size: .78rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .m-artist { font-size: .66rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
-    .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
-    .eq i { width: 2px; height: 3px; background: var(--lime); border-radius: 2px; }
-    .eq.on i:nth-child(1) { animation: eq .5s infinite alternate; }
-    .eq.on i:nth-child(2) { animation: eq .4s .15s infinite alternate; }
-    .eq.on i:nth-child(3) { animation: eq .55s .25s infinite alternate; }
-    @keyframes eq { to { height: 10px; } }
-    .m-btns { display: flex; gap: 4px; }
-    .m-btn {
-      width: 30px; height: 30px; border-radius: 50%; border: none; cursor: pointer;
-      background: transparent; color: var(--text);
-      display: grid; place-items: center;
-      transition: background .3s, color .3s;
-    }
-    .m-btn svg { width: 13px; height: 13px; fill: currentColor; }
-    .m-btn:hover { background: var(--panel-2); }
-    .m-btn.main { background: var(--lime); color: #111; }
-    .m-btn.main:hover { background: #fff; }
-
-    /* =========================================================
-       15. RESPONSIVE
-    ========================================================= */
-    @media (max-width: 1000px) {
-      .cards, .certs { grid-template-columns: repeat(2, 1fr); }
-      .contact { grid-template-columns: 1fr 1fr; }
-      .vline { display: none; }
-      .stats { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 860px) {
-      .nav-links { display: none; }
-      .hero-grid, .highlight, .about { grid-template-columns: 1fr; }
-      .hero-visual { min-height: 380px; max-width: 420px; margin: 0 auto; width: 100%; }
-      #hero { padding-top: 100px; }
-      .scroll-down { display: none; }
-      .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
-      .g-item:nth-child(n) { grid-column: span 1; grid-row: span 1; }
-      .g-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
-    }
-    @media (max-width: 560px) {
-      .cards, .certs { grid-template-columns: 1fr; }
-      .contact { grid-template-columns: 1fr; }
-      .skill-row { justify-content: center; }
-      .bubble { width: 120px; height: 96px; font-size: .78rem; left: -2%; }
-      #music { width: calc(100% - 24px); left: 12px; bottom: 12px; }
-      .mascot { width: 84px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
-      .reveal, .reveal-pop, .hero-name .ch { opacity: 1 !important; transform: none !important; }
-    }
-  </style>
+@media(max-width:1020px){
+  .links{display:none;position:absolute;inset:72px 0 auto;background:#050807f7;flex-direction:column;gap:0;padding:8px 32px 28px}
+  .links.open{display:flex;animation:rise .5s var(--ease)}
+  .links a{font:600 2.1rem var(--display);padding:9px 0}
+  .menu{display:grid}
+  .top .wrap{gap:12px}
+  .steps{grid-template-columns:1fr;gap:28px}
+  .steps li{display:grid;grid-template-columns:96px 1fr;gap:24px;align-items:center}
+  .steps b{margin:0}
+  .certs,.about-grid,.contact-grid{grid-template-columns:1fr}
+}
+@media(max-width:860px),(max-height:599px){
+  .scene{position:relative;height:auto;min-height:0}
+  .scene-in{grid-template-columns:1fr;padding-block:36px;gap:24px;transform:none;opacity:1}
+  .scene .shot{order:-1}
+}
+@media(max-width:860px){
+  .wrap{width:calc(100% - 40px)}
+  .scene-in{padding-inline:20px}
+  .strip{padding-inline:20px}
+  .hero{--hp:min(112vw,56svh);min-height:680px}
+  h1{bottom:auto;top:84px;transform:none;grid-template-columns:1fr;gap:0;font-size:min(39vw,21svh);text-align:center}
+  h1 span:first-child{text-align:center}
+  .portrait{bottom:13svh}
+  .hero-foot{padding:110px 0 28px}
+  .hero-foot .wrap{flex-direction:column;align-items:start;gap:22px}
+  .lead{font-size:1.04rem}
+  .head{grid-template-columns:1fr}
+  summary,.plain{grid-template-columns:1fr 24px}
+  summary .when,.plain .when{grid-row:2;grid-column:1}
+  summary svg{grid-row:1;grid-column:2}
+  .time{padding-left:38px}.time>li:before{left:-35px}
+  .time h3{font-size:1.8rem}
+  .music span{display:none}
+}
+@media(max-width:460px){.cert{grid-template-columns:1fr;gap:14px}.facts div{grid-template-columns:96px 1fr}.btn{padding:0 22px}.reach{padding-inline:20px}}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after,::view-transition-group(*){animation:none!important;transition:none!important}
+  .js .cine{clip-path:none;transform:none}
+  .scene-in{transform:none;opacity:1}
+}
+</style>
 </head>
 <body>
+<a class="skip" href="#proyek">Langsung ke isi</a>
 
-  <!-- ========== ICON SPRITE ========== -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-    <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></symbol>
-    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2c.6 4.8 2.2 7.4 10 10-7.8 2.6-9.4 5.2-10 10-.6-4.8-2.2-7.4-10-10 7.8-2.6 9.4-5.2 10-10Z"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-  </svg>
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
 
-  <!-- ========== LOADER ========== -->
-  <div id="loader">
-    <div class="loader-inner">
-      <div class="loader-logo">DANA<span>.</span></div>
-      <div class="loader-bar"><i></i></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#beranda"><i class="orb"></i>Dana Alpaiji</a>
+    <nav class="links" id="nav" aria-label="Navigasi utama">
+      <a href="#proyek">Proyek</a><a href="#profil">Profil</a><a href="#pengalaman">Pengalaman</a><a href="#sertifikat">Sertifikat</a><a href="#galeri">Galeri</a><a href="#kontak">Kontak</a>
+    </nav>
+    <div class="music" role="group" aria-label="Pemutar musik"><span id="track"></span><button class="icon-btn" id="next" aria-label="Lagu berikutnya"><svg viewBox="0 0 24 24"><path d="M5 5v14l10-7zM17 5h3v14h-3z" fill="currentColor"/></svg></button><button class="icon-btn" id="play" aria-label="Putar musik"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></button><audio id="audio" preload="none"></audio></div>
+    <button class="icon-btn menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="bar"></div>
+</header>
+
+<main>
+<section class="hero" id="beranda">
+  <canvas aria-hidden="true"></canvas>
+  <h1 aria-label="Dana Alpaiji"><span aria-hidden="true"><b>Dana</b></span><span aria-hidden="true"><b>Alpaiji</b></span></h1>
+  <div class="portrait"><img src="profile-cutout.webp" width="1254" height="1254" alt="Foto Dana Alpaiji" fetchpriority="high"></div>
+  <div class="hero-foot"><div class="wrap">
+    <p class="lead">Mahasiswa Ekonomi Syariah Untirta di Serang, Banten. Saya membangun web dan memanfaatkan AI untuk kebutuhan nyata, dari UMKM sampai organisasi kampus.</p>
+    <div class="acts"><a class="btn" href="#proyek">Lihat proyek</a><a class="btn ghost" href="cv.pdf" download>Unduh CV</a></div>
+  </div></div>
+</section>
+
+<section class="s" id="proyek">
+  <div class="wrap head"><h2 class="cine">Proyek pilihan</h2><p>Tiga website yang sudah online, dengan tampilannya di komputer dan HP.</p></div>
+  <article class="scene" style="--c:#17a673"><div class="scene-in">
+    <div><h3>TAMARA</h3><p>Prototipe web untuk membantu UMKM mencatat transaksi dan memantau arus kas, dengan login pengguna dan dashboard terpisah untuk Admin, UMKM, dan Mitra.</p><small>PHP, MySQL, PDO, Responsive UI</small><a class="btn" href="https://tamaraku.my.id/" target="_blank" rel="noopener noreferrer">Buka TAMARA</a></div>
+    <a class="shot" href="https://tamaraku.my.id/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="proyek1.jpg" width="1600" height="1000" alt="Tampilan website TAMARA di komputer dan HP"></a>
+  </div></article>
+  <article class="scene" style="--c:#6a5cf0"><div class="scene-in">
+    <div><h3>IMPACT ID</h3><p>Website IMPACT ID, dengan fokus pada penyajian informasi yang jelas dan pengalaman antarmuka web modern.</p><small>Web development, Vercel, UI/UX</small><a class="btn" href="https://impact-id.vercel.app/" target="_blank" rel="noopener noreferrer">Buka IMPACT ID</a></div>
+    <a class="shot" href="https://impact-id.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="proyek2.jpg" width="1600" height="1000" alt="Tampilan website IMPACT ID di komputer dan HP"></a>
+  </div></article>
+  <article class="scene" style="--c:#b3156f"><div class="scene-in">
+    <div><h3>UKM UDC</h3><p>Media informasi dan publikasi resmi UKM Untirta Digital Creative untuk memperkenalkan profil, kegiatan, dan program kreatif mahasiswa.</p><small>Web app, digital creative</small><a class="btn" href="https://web-udc.vercel.app/" target="_blank" rel="noopener noreferrer">Buka web UDC</a></div>
+    <a class="shot" href="https://web-udc.vercel.app/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="proyek3.jpg" width="1600" height="1000" alt="Tampilan website UKM Untirta Digital Creative di komputer dan HP"></a>
+  </div></article>
+</section>
+
+<section class="s about" id="profil">
+  <div class="wrap about-grid">
+    <div>
+      <h2 class="cine">Tentang saya</h2>
+      <p class="creed">Saya mahasiswa Ekonomi Syariah yang terbiasa melayani pelanggan, menyusun anggaran, memimpin acara kampus, dan membangun web dengan bantuan AI. Saya percaya perpaduan kepemimpinan, ekonomi, dan AI dapat menghasilkan solusi yang berdampak nyata bagi masyarakat.</p>
+      <dl class="facts">
+        <div><dt>Kampus</dt><dd>Universitas Sultan Ageng Tirtayasa</dd></div>
+        <div><dt>Program</dt><dd>S1 Ekonomi Syariah, sejak September 2024</dd></div>
+        <div><dt>IPK</dt><dd>3.93 dari 4.00</dd></div>
+      </dl>
+    </div>
+    <div class="skills">
+      <h3>Keahlian</h3>
+      <p>Pilih keahlian untuk melihat di mana saya memakainya.</p>
+      <div class="skill-list"></div>
+      <div class="proof" aria-live="polite"></div>
+      <p class="also">Juga terbiasa dengan Microsoft Word, Excel, PowerPoint, kerja tim, dan manajemen waktu. Bahasa Indonesia fasih, Inggris dasar.</p>
     </div>
   </div>
+</section>
 
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-dot" id="cursorDot"></div>
-
-  <!-- ========== FULLSCREEN MENU ========== -->
-  <nav class="fullmenu" id="fullmenu" aria-label="Menu">
-    <a href="#hero">Home</a>
-    <a href="#projects">Projects</a>
-    <a href="#experience">Experience</a>
-    <a href="#skills">Skills</a>
-    <a href="#about">About</a>
-    <a href="#certificates">Certificates</a>
-    <a href="#gallery">Gallery</a>
-    <a href="#contact">Contact</a>
-  </nav>
-
-  <!-- ========== NAVBAR ========== -->
-  <header id="navbar">
-    <div class="wrap nav-inner">
-      <a href="#hero" class="logo">DANA<span>.</span></a>
-      <div class="nav-right">
-        <ul class="nav-links">
-          <li><a href="#hero" class="active">Home</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-        <button class="menu-btn" id="menuBtn" aria-label="Buka menu"><div><span></span><span></span><span></span></div></button>
-      </div>
+<section class="s" id="pengalaman">
+  <div class="wrap">
+    <div class="head"><h2 class="cine">Pengalaman kerja dan organisasi</h2><p>Masa kepengurusan organisasi saya sudah selesai. Buka tiap baris untuk melihat apa yang saya kerjakan.</p></div>
+    <div class="filters" role="group" aria-label="Saring pengalaman">
+      <button data-f="semua" aria-pressed="true">Semua</button><button data-f="kerja" aria-pressed="false">Kerja</button><button data-f="parttime" aria-pressed="false">Part time</button><button data-f="organisasi" aria-pressed="false">Organisasi</button>
     </div>
-  </header>
+    <ol class="time">
+      <li data-k="parttime"><details open><summary><div><h3>PT Inti Idola Anugerah (Indomaret Group)</h3><p>Part-time Ready to Eat, Yummy Choice, Serang</p></div><span class="when">Des 2026</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary><ul><li>Menyiapkan dan menyajikan sampel produk sesuai prosedur di Indomaret Fresh Ciceri.</li><li>Menawarkan produk kepada pelanggan dan menjelaskan cara penyajiannya.</li></ul></details></li>
+      <li data-k="organisasi"><details><summary><div><h3>Untirta Digital Creative (UDC)</h3><p>Anggota Divisi AI</p></div><span class="when">Apr 2026 – Des 2026</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary><ul><li>Mengembangkan solusi berbasis AI untuk kebutuhan organisasi dan efisiensi kerja.</li><li>Melakukan riset dan implementasi teknologi AI serta berkolaborasi dalam proyek digital.</li><li>Menyelenggarakan edukasi dan berbagi pengetahuan mengenai AI.</li></ul></details></li>
+      <li data-k="organisasi"><details><summary><div><h3>Seminar AITHON</h3><p>Bendahara Panitia, UDC</p></div><span class="when">Sep 2026</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary><ul><li>Menyusun Rencana Anggaran Biaya (RAB) untuk kebutuhan seminar.</li><li>Mencatat pemasukan dan pengeluaran di Microsoft Excel serta mengarsipkan bukti pembayaran.</li><li>Menyiapkan laporan pertanggungjawaban keuangan setelah kegiatan.</li></ul></details></li>
+      <li data-k="organisasi"><details><summary><div><h3>Dewan Perwakilan Mahasiswa FEB</h3><p>Ketua Fraksi Ekonomi Syariah, Anggota Komisi IV</p></div><span class="when">Mar 2026 – Des 2026</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary><ul><li>Menghimpun dan menyampaikan aspirasi mahasiswa terkait UKT, beasiswa, dan kebijakan akademik.</li><li>Merangkum masukan mahasiswa sebagai bahan pembahasan dan rekomendasi untuk fakultas.</li><li>Meninjau pelaksanaan program kerja organisasi mahasiswa bersama Komisi IV.</li></ul></details></li>
+      <li data-k="organisasi"><details><summary><div><h3>Sharia Economic Festival</h3><p>Ketua Pelaksana, HMJ Ekonomi Syariah</p></div><span class="when">Okt 2025 – Nov 2025</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary><ul><li>Memimpin perencanaan dan pelaksanaan festival serta membagi tugas antarbidang panitia.</li><li>Mengoordinasikan kebutuhan operasional, anggaran, dan komunikasi dengan sponsor.</li><li>Mengawasi pelaksanaan kegiatan dan menindaklanjuti kendala pada hari acara.</li></ul></details></li>
+      <li data-k="organisasi"><details><summary><div><h3>HMJ Ekonomi Syariah</h3><p>Staf Departemen Minat dan Bakat</p></div><span class="when">Feb 2025 – Des 2025</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary><ul><li>Membantu menyiapkan kegiatan mahasiswa dan berkoordinasi dengan panitia.</li><li>Sebagai Koordinator Logistik, mendata kebutuhan perlengkapan, mengecek ketersediaan, dan mengatur distribusi saat kegiatan.</li></ul></details></li>
+      <li data-k="organisasi"><details><summary><div><h3>Seminar Karya Tulis Ilmiah</h3><p>Sekretaris Pelaksana, HMJ Ekonomi Syariah</p></div><span class="when">Mei 2025</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary><ul><li>Menyiapkan surat undangan, permohonan, dan surat tugas.</li><li>Mencatat hasil rapat dan memantau tindak lanjut keputusan panitia.</li><li>Mengelola penomoran surat serta mengarsipkan dokumen kegiatan.</li></ul></details></li>
+      <li data-k="kerja"><details><summary><div><h3>PT Orins Multidaya Indonesia</h3><p>Helper (Operasional Toko), Tangerang</p></div><span class="when">Jul 2022 – Mei 2024</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary><ul><li>Membantu operasional harian toko dan berkoordinasi dengan tim saat shift.</li><li>Melayani pelanggan dan membantu menangani keluhan terkait pesanan atau layanan.</li><li>Merekap penjualan dan kegiatan operasional untuk laporan toko.</li></ul></details></li>
+    </ol>
+  </div>
+</section>
 
-  <!-- ========== HERO ========== -->
-  <section id="hero">
-    <!-- paint blobs -->
-    <svg class="blob blob-purple" data-speed="0.25" viewBox="0 0 200 200"><path fill="#7B3FF2" d="M38,-52C51,-45,64,-35,70,-21C76,-7,74,11,66,26C58,41,44,53,28,62C12,71,-6,77,-25,73C-44,69,-63,55,-71,37C-79,19,-75,-3,-66,-21C-57,-39,-43,-53,-28,-60C-13,-67,2,-67,16,-64C30,-61,25,-59,38,-52Z" transform="translate(100 100) scale(1.25)"/><circle cx="178" cy="160" r="8" fill="#7B3FF2"/><circle cx="160" cy="185" r="4" fill="#7B3FF2"/></svg>
-    <svg class="blob blob-blue" data-speed="-0.15" viewBox="0 0 200 200"><path fill="#2E8BFF" d="M44,-58C57,-49,67,-35,71,-19C75,-3,73,15,64,29C55,43,39,53,22,60C5,67,-13,71,-30,65C-47,59,-63,43,-70,24C-77,5,-75,-17,-65,-33C-55,-49,-37,-59,-19,-66C-1,-73,17,-77,31,-70C45,-63,31,-67,44,-58Z" transform="translate(100 100) scale(1.1)"/><circle cx="185" cy="40" r="7" fill="#2E8BFF"/></svg>
-    <svg class="blob blob-orange" data-speed="0.2" viewBox="0 0 200 200"><path fill="#FF5A2E" d="M36,-49C47,-41,56,-30,62,-16C68,-2,70,15,63,28C56,41,40,50,24,57C8,64,-8,69,-25,65C-42,61,-59,48,-67,31C-75,14,-74,-7,-66,-24C-58,-41,-43,-54,-27,-61C-11,-68,6,-69,19,-64C32,-59,25,-57,36,-49Z" transform="translate(100 100) scale(1.2)"/></svg>
+<section class="s flow" id="cara-kerja">
+  <div class="wrap">
+    <div class="head"><h2 class="cine">Cara saya bekerja</h2><p>Dari memahami masalah sampai mengevaluasi solusinya.</p></div>
+    <ol class="steps">
+      <li><b><span>1</span></b><div><h3>Pahami</h3><p>Mencari akar masalah dan kebutuhan pengguna.</p></div></li>
+      <li><b><span>2</span></b><div><h3>Rancang</h3><p>Menyusun solusi yang praktis.</p></div></li>
+      <li><b><span>3</span></b><div><h3>Bangun</h3><p>Mengerjakan web, prompt AI, dan sistemnya.</p></div></li>
+      <li><b><span>4</span></b><div><h3>Rilis</h3><p>Menguji kelayakan lalu membukanya ke publik.</p></div></li>
+      <li><b><span>5</span></b><div><h3>Perbaiki</h3><p>Mengevaluasi berkala berdasarkan data.</p></div></li>
+    </ol>
+  </div>
+</section>
 
-    <!-- doodles -->
-    <svg class="doodle float-a" data-mouse="18" style="top:18%;left:44%;width:44px" viewBox="0 0 50 40"><path d="M5 35 L10 8 L20 22 L26 4 L32 22 L42 8 L46 35 Z" fill="none" stroke="#D7FF3B" stroke-width="3" stroke-linejoin="round"/></svg>
-    <svg class="doodle spin" data-mouse="-22" style="top:20%;right:6%;width:40px" viewBox="0 0 40 40"><path d="M20 2 L25 15 L38 16 L28 25 L31 38 L20 31 L9 38 L12 25 L2 16 L15 15 Z" fill="#FFC83A"/></svg>
-    <svg class="doodle float-b" data-mouse="14" style="top:15%;right:20%;width:70px" viewBox="0 0 80 40"><path d="M4 30 Q14 4 26 22 T48 18 T76 10" fill="none" stroke="#2E8BFF" stroke-width="3.5" stroke-linecap="round"/></svg>
-    <svg class="doodle float-a" data-mouse="-16" style="bottom:20%;left:50%;width:46px" viewBox="0 0 50 50"><circle cx="25" cy="25" r="21" fill="none" stroke="#D7FF3B" stroke-width="3"/><circle cx="18" cy="21" r="2.5" fill="#D7FF3B"/><circle cx="32" cy="21" r="2.5" fill="#D7FF3B"/><path d="M15 30 Q25 40 35 30" fill="none" stroke="#D7FF3B" stroke-width="3" stroke-linecap="round"/></svg>
-    <svg class="doodle float-b" data-mouse="20" style="bottom:12%;left:58%;width:30px" viewBox="0 0 30 46"><path d="M18 2 L4 26 L15 26 L10 44 L26 18 L15 18 Z" fill="#D7FF3B"/></svg>
-    <svg class="doodle float-a" data-mouse="10" style="top:45%;right:3%;width:24px" viewBox="0 0 24 24"><path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10 Z" fill="#2E8BFF"/></svg>
-
-    <div class="wrap hero-grid">
-      <div class="hero-content">
-        <div class="hey reveal">Hey,
-          <svg viewBox="0 0 40 26"><path d="M2 4 Q18 4 26 18" fill="none" stroke="#F4F4F6" stroke-width="2" stroke-linecap="round"/><path d="M20 16 L27 20 L29 12" fill="none" stroke="#F4F4F6" stroke-width="2" stroke-linecap="round"/></svg>
-        </div>
-        <span class="im reveal" style="--d:.1s">I'm</span>
-        <h1 class="hero-name" aria-label="Dana">
-          <span class="ch">D</span><span class="ch">A</span><span class="ch">N</span><span class="ch">A</span>
-          <svg class="crown float-a" viewBox="0 0 50 40"><path d="M5 35 L10 8 L20 22 L26 4 L32 22 L42 8 L46 35 Z" fill="none" stroke="#D7FF3B" stroke-width="3" stroke-linejoin="round"/></svg>
-        </h1>
-        <span class="surname reveal" style="--d:.5s">Alpaiji</span>
-        <svg class="underline" viewBox="0 0 430 28" preserveAspectRatio="none"><path d="M4 18 C90 8 200 6 300 10 S410 14 426 12" fill="none" stroke="#D7FF3B" stroke-width="9" stroke-linecap="round"/></svg>
-
-        <div class="roles reveal" style="--d:.6s">
-          <span>Ekonomi Syariah</span><span class="dot"></span>
-          <span>AI Enthusiast</span><span class="dot"></span>
-          <span>Young Leader</span>
-        </div>
-        <div class="hero-btns reveal" style="--d:.75s">
-          <a href="#highlight" class="btn btn-lime magnetic">
-            <svg class="ic ic-fill"><use href="#i-play"/></svg>
-            Watch Highlight
-          </a>
-          <a href="#projects" class="btn btn-ghost magnetic">
-            View Projects
-            <svg class="ic"><use href="#i-arrow-ur"/></svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="hero-visual reveal-pop" style="--d:.3s">
-        <div class="portrait-bg"></div>
-        <div class="portrait" id="portrait">
-          <img src="profile.jpg" alt="Foto Dana Alpaiji" onerror="this.style.opacity='0'" />
-        </div>
-        <div class="bubble float-b">LET'S CREATE<br>SOMETHING<br>AWESOME!</div>
-        <div class="badge-gpa">GPA <b>3.93</b> / 4.00</div>
-      </div>
-    </div>
-
-    <a href="#highlight" class="scroll-down"><span class="mouse"></span> Scroll Down</a>
-  </section>
-
-  <main class="wrap">
-
-    <!-- ========== HIGHLIGHT ========== -->
-    <section class="panel highlight reveal" id="highlight">
-      <div>
-        <h2 class="title">
-          <svg width="28" height="28" viewBox="0 0 40 40"><path d="M20 2 L25 15 L38 16 L28 25 L31 38 L20 31 L9 38 L12 25 L2 16 L15 15 Z" fill="none" stroke="#9D6BFF" stroke-width="3" stroke-linejoin="round"/></svg>
-          HIGHLIGHT
-        </h2>
-        <p>Sekilas perjalanan saya — memadukan ekonomi syariah, teknologi AI, dan kepemimpinan untuk solusi yang berdampak.</p>
-        <a href="#gallery" class="link-arrow">Watch Now <span class="circle-ic arr"><svg class="ic ic-fill"><use href="#i-play"/></svg></span></a>
-      </div>
-      <div class="reel" id="reel" aria-label="Buka foto">
-        <img src="gallery1.jpg" alt="" class="on" onerror="this.remove()" />
-        <img src="gallery2.jpg" alt="" onerror="this.remove()" />
-        <img src="gallery3.jpg" alt="" onerror="this.remove()" />
-        <img src="gallery4.jpg" alt="" onerror="this.remove()" />
-        <div class="play"><svg viewBox="0 0 24 24"><path d="M6 4 L20 12 L6 20 Z" fill="#111"/></svg></div>
-        <div class="reel-dots" id="reelDots"></div>
-      </div>
-    </section>
-
-    <!-- ========== FEATURED PROJECTS ========== -->
-    <section class="panel" id="projects">
-      <svg class="side-doodle float-b" style="left:-62px;top:40%;width:44px" viewBox="0 0 44 60"><path d="M6 6 L38 16 L8 28 L38 40 L10 54" fill="none" stroke="#D7FF3B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <svg class="side-doodle float-a" style="right:-70px;top:-50px;width:56px" viewBox="0 0 60 60"><circle cx="30" cy="30" r="22" fill="none" stroke="#FF5A2E" stroke-width="3"/><circle cx="22" cy="26" r="3" fill="#FF5A2E"/><circle cx="38" cy="26" r="3" fill="#FF5A2E"/><path d="M20 36 Q30 46 40 36" fill="none" stroke="#FF5A2E" stroke-width="3" stroke-linecap="round"/><path d="M14 10 L10 2 M46 10 L50 2" stroke="#FF5A2E" stroke-width="3" stroke-linecap="round"/></svg>
-
-      <div class="head-row reveal">
-        <h2 class="title">FEATURED PROJECTS
-          <svg class="squig" viewBox="0 0 52 16"><path d="M2 10 Q8 2 14 9 T26 9 T38 9 T50 6" fill="none" stroke="#7B3FF2" stroke-width="3" stroke-linecap="round"/></svg>
-        </h2>
-        <a href="#contact" class="link-arrow">Ajak Kolaborasi <span class="arr"><svg class="ic"><use href="#i-arrow-r"/></svg></span></a>
-      </div>
-
-      <div class="cards">
-        <a class="card proj-link reveal" style="--d:0s" href="https://tamaraku.my.id/" target="_blank" rel="noopener noreferrer">
-          <div class="card-thumb" style="background:#FFC83A">
-            <svg viewBox="0 0 160 120">
-              <path d="M30 46 L40 22 L120 22 L130 46 Z" fill="#111"/>
-              <path d="M30 46 Q40 58 50 46 Q60 58 70 46 Q80 58 90 46 Q100 58 110 46 Q120 58 130 46" fill="#FF5A2E" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
-              <rect x="36" y="54" width="88" height="50" rx="4" fill="#fff" stroke="#111" stroke-width="4"/>
-              <rect x="50" y="68" width="24" height="36" rx="3" fill="#111"/>
-              <rect x="86" y="66" width="26" height="18" rx="3" fill="#2E8BFF" stroke="#111" stroke-width="3"/>
-              <circle cx="132" cy="92" r="14" fill="#D7FF3B" stroke="#111" stroke-width="4"/>
-              <text x="132" y="98" text-anchor="middle" font-family="Arial" font-weight="900" font-size="16" fill="#111">$</text>
-              <path d="M16 20 L19 28 L27 30 L19 32 L16 40 L13 32 L5 30 L13 28 Z" fill="#fff"/>
-            </svg>
-          </div>
-          <div class="card-body">
-            <div><div class="card-title">TAMARA</div><div class="card-cat">Platform UMKM &amp; Fintech</div>
-              <div class="proj-chips"><span>PHP</span><span>MySQL</span><span>PDO</span></div></div>
-            <span class="card-arrow"><svg class="ic"><use href="#i-arrow-ur"/></svg></span>
-          </div>
-        </a>
-
-        <a class="card proj-link reveal" style="--d:.1s" href="https://impact-id.vercel.app/" target="_blank" rel="noopener noreferrer">
-          <div class="card-thumb" style="background:#FF5A2E">
-            <svg viewBox="0 0 160 120">
-              <rect x="52" y="8" width="56" height="104" rx="12" fill="#111"/>
-              <rect x="58" y="18" width="44" height="80" rx="6" fill="#fff"/>
-              <rect x="64" y="70" width="8" height="20" fill="#7B3FF2"/><rect x="76" y="58" width="8" height="32" fill="#2E8BFF"/><rect x="88" y="44" width="8" height="46" fill="#FF5A2E"/>
-              <path d="M64 50 L76 40 L86 46 L98 28" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="80" cy="105" r="3" fill="#fff"/>
-              <circle cx="128" cy="32" r="14" fill="#D7FF3B" stroke="#111" stroke-width="4"/>
-              <path d="M122 32 L127 37 L135 27" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M20 86 Q30 70 40 86 T60 86" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="card-body">
-            <div><div class="card-title">IMPACT ID</div><div class="card-cat">Financial Tech</div>
-              <div class="proj-chips"><span>Web Dev</span><span>Vercel</span><span>UI/UX</span></div></div>
-            <span class="card-arrow"><svg class="ic"><use href="#i-arrow-ur"/></svg></span>
-          </div>
-        </a>
-
-        <a class="card proj-link reveal" style="--d:.2s" href="https://web-udc.vercel.app/" target="_blank" rel="noopener noreferrer">
-          <div class="card-thumb" style="background:linear-gradient(135deg,#4B1FB0,#9D3BD8 60%,#FF4FA3)">
-            <svg viewBox="0 0 160 120">
-              <rect x="20" y="18" width="120" height="84" rx="10" fill="#111" stroke="#fff" stroke-width="3"/>
-              <rect x="20" y="18" width="120" height="18" rx="9" fill="#fff"/>
-              <circle cx="32" cy="27" r="4" fill="#FF5A2E"/><circle cx="44" cy="27" r="4" fill="#FFC83A"/><circle cx="56" cy="27" r="4" fill="#4BD87A"/>
-              <path d="M48 56 L36 68 L48 80 M112 56 L124 68 L112 80 M88 50 L72 86" fill="none" stroke="#D7FF3B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M142 6 L145 14 L153 16 L145 18 L142 26 L139 18 L131 16 L139 14 Z" fill="#FFC83A"/>
-            </svg>
-          </div>
-          <div class="card-body">
-            <div><div class="card-title">Website UKM UDC</div><div class="card-cat">Organization Web</div>
-              <div class="proj-chips"><span>Web App</span><span>Digital Creative</span></div></div>
-            <span class="card-arrow"><svg class="ic"><use href="#i-arrow-ur"/></svg></span>
-          </div>
-        </a>
-
-        <a class="card proj-link reveal" style="--d:.3s" href="#contact">
-          <div class="card-thumb" style="background:#2FC3A0">
-            <svg viewBox="0 0 160 120">
-              <circle cx="80" cy="60" r="38" fill="#D7FF3B" stroke="#111" stroke-width="5"/>
-              <path d="M80 42 V78 M62 60 H98" stroke="#111" stroke-width="8" stroke-linecap="round"/>
-              <path d="M26 30 L30 40 L40 42 L30 44 L26 54 L22 44 L12 42 L22 40 Z" fill="#fff"/>
-              <path d="M134 74 L137 82 L145 84 L137 86 L134 94 L131 86 L123 84 L131 82 Z" fill="#111"/>
-              <path d="M120 20 Q130 10 140 20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="card-body">
-            <div><div class="card-title">Your Project?</div><div class="card-cat">Mari kolaborasi berikutnya</div>
-              <div class="proj-chips"><span>AI</span><span>Web</span><span>Data</span></div></div>
-            <span class="card-arrow"><svg class="ic"><use href="#i-arrow-ur"/></svg></span>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <!-- ========== SKILLS ========== -->
-    <section class="panel" id="skills">
-      <svg class="side-doodle float-a" style="left:-58px;top:20%;width:40px" viewBox="0 0 40 40"><path d="M8 32 L14 8 M20 34 L26 10 M4 20 L34 16" stroke="#D7FF3B" stroke-width="3.5" stroke-linecap="round"/></svg>
-      <svg class="side-doodle float-b" style="right:-74px;top:-10px;width:64px" viewBox="0 0 70 90"><path d="M40 6 C10 10 8 44 30 46 C52 48 56 20 36 22 C16 24 14 70 40 84 C56 92 66 76 60 66" fill="none" stroke="#7B3FF2" stroke-width="4" stroke-linecap="round"/></svg>
-      <div class="skills">
-        <h2 class="title reveal" style="flex-direction:column;align-items:flex-start;gap:2px">SKILLS
-          <svg width="80" height="12" viewBox="0 0 80 12"><path d="M2 8 Q40 2 78 6" fill="none" stroke="#7B3FF2" stroke-width="4" stroke-linecap="round"/></svg>
-        </h2>
-        <div class="skill-row">
-          <div class="skill reveal" style="--c:#9D6BFF;--d:0s"><div class="skill-ic">AI</div><span>Artificial Intelligence</span></div>
-          <div class="skill reveal" style="--c:#D7FF3B;--d:.05s"><div class="skill-ic">Pe</div><span>Prompt Engineering</span></div>
-          <div class="skill reveal" style="--c:#2E8BFF;--d:.1s"><div class="skill-ic">&lt;/&gt;</div><span>Web Development</span></div>
-          <div class="skill reveal" style="--c:#FF8A3D;--d:.15s"><div class="skill-ic">{ }</div><span>HTML, CSS &amp; JS</span></div>
-          <div class="skill reveal" style="--c:#21C36B;--d:.2s"><div class="skill-ic">Xl</div><span>Microsoft Excel</span></div>
-          <div class="skill reveal" style="--c:#4C9BFF;--d:.25s"><div class="skill-ic">Wd</div><span>Microsoft Word</span></div>
-          <div class="skill reveal" style="--c:#FF5A2E;--d:.3s"><div class="skill-ic">Pp</div><span>PowerPoint</span></div>
-          <div class="skill reveal" style="--c:#FFC83A;--d:.35s"><div class="skill-ic">Da</div><span>Data Analysis</span></div>
-          <div class="skill reveal" style="--c:#FF4FA3;--d:.4s"><div class="skill-ic">Ux</div><span>UI/UX Thinking</span></div>
-        </div>
-      </div>
-      <div class="marquee">
-        <div class="marquee-track" id="softTrack">
-          <span class="pill"><svg class="ic ic-fill"><use href="#i-star"/></svg> Leadership</span>
-          <span class="pill"><svg class="ic ic-fill"><use href="#i-star"/></svg> Team Management</span>
-          <span class="pill"><svg class="ic ic-fill"><use href="#i-star"/></svg> Communication</span>
-          <span class="pill"><svg class="ic ic-fill"><use href="#i-star"/></svg> Public Speaking</span>
-          <span class="pill"><svg class="ic ic-fill"><use href="#i-star"/></svg> Problem Solving</span>
-          <span class="pill"><svg class="ic ic-fill"><use href="#i-star"/></svg> Critical Thinking</span>
-          <span class="pill"><svg class="ic ic-fill"><use href="#i-star"/></svg> Time Management</span>
-          <span class="pill"><svg class="ic ic-fill"><use href="#i-star"/></svg> Collaboration</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== ABOUT ========== -->
-    <section class="panel about" id="about">
-      <svg class="side-doodle float-a" style="right:-80px;top:30%;width:70px" viewBox="0 0 80 40"><path d="M4 30 C20 4 30 36 44 14 C54 0 62 30 76 10" fill="none" stroke="#7B3FF2" stroke-width="5" stroke-linecap="round"/></svg>
-      <div class="about-card reveal-pop">
-        <div class="about-words">LEAD<br>LEARN<br>INNOVATE</div>
-        <svg class="crown2 float-a" viewBox="0 0 50 40"><path d="M5 35 L10 8 L20 22 L26 4 L32 22 L42 8 L46 35 Z" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/></svg>
-        <img src="profile.jpg" alt="Dana Alpaiji" onerror="this.style.opacity='0'" />
-      </div>
-      <div class="reveal" style="--d:.15s">
-        <h2 class="title">ABOUT ME</h2>
-        <p>Saya Dana, mahasiswa Program Studi Ekonomi Syariah Universitas Sultan Ageng Tirtayasa dengan IPK <strong>3.93/4.00</strong>. Berpengalaman sebagai Assistant Manager selama hampir dua tahun, sekaligus aktif di berbagai organisasi kemahasiswaan dan pengembangan teknologi berbasis Artificial Intelligence.</p>
-        <p>Saya percaya perpaduan kepemimpinan, ekonomi, dan AI dapat menghasilkan solusi inovatif yang berdampak nyata bagi masyarakat.</p>
-        <div class="stats">
-          <div class="stat"><div class="stat-num"><span class="counter" data-target="3.93" data-decimal="2">0</span><em>/4</em></div><div class="stat-lbl">GPA</div></div>
-          <div class="stat"><div class="stat-num"><span class="counter" data-target="2">0</span><em>+</em></div><div class="stat-lbl">Tahun Pengalaman</div></div>
-          <div class="stat"><div class="stat-num"><span class="counter" data-target="4">0</span><em>+</em></div><div class="stat-lbl">Organisasi</div></div>
-          <div class="stat"><div class="stat-num"><span class="counter" data-target="10">0</span><em>+</em></div><div class="stat-lbl">Proyek AI &amp; Digital</div></div>
-        </div>
-        <a href="#contact" class="link-arrow">Know More About Me <span class="circle-ic arr"><svg class="ic"><use href="#i-arrow-r"/></svg></span></a>
-      </div>
-    </section>
-
-    <!-- ========== EXPERIENCE ========== -->
-    <section class="panel" id="experience">
-      <div class="head-row reveal">
-        <h2 class="title">EXPERIENCE
-          <svg class="squig" viewBox="0 0 52 16"><path d="M2 10 Q8 2 14 9 T26 9 T38 9 T50 6" fill="none" stroke="#7B3FF2" stroke-width="3" stroke-linecap="round"/></svg>
-        </h2>
-        <a href="#contact" class="link-arrow">Ajak Kolaborasi <span class="arr"><svg class="ic"><use href="#i-arrow-r"/></svg></span></a>
-      </div>
-
-      <div class="cards">
-        <!-- 1 -->
-        <article class="card reveal" style="--d:0s">
-          <div class="card-thumb" style="background:#FFC83A">
-            <svg viewBox="0 0 160 120">
-              <rect x="38" y="42" width="84" height="58" rx="10" fill="#111"/>
-              <rect x="62" y="30" width="36" height="16" rx="6" fill="none" stroke="#111" stroke-width="6"/>
-              <rect x="38" y="62" width="84" height="6" fill="#FFC83A"/>
-              <rect x="72" y="58" width="16" height="14" rx="3" fill="#D7FF3B" stroke="#111" stroke-width="3"/>
-              <path d="M10 104 L34 84 L50 94 L74 70" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
-              <path d="M130 20 L134 30 L144 32 L134 34 L130 44 L126 34 L116 32 L126 30 Z" fill="#fff"/>
-            </svg>
-          </div>
-          <div class="card-body">
-            <div><div class="card-title">PT Orins Multidaya</div><div class="card-cat">Assistant Manager</div></div>
-            <span class="card-arrow"><svg class="ic"><use href="#i-arrow-ur"/></svg></span>
-          </div>
-          <div class="detail">
-            <h3>PT Orins Multidaya Indonesia</h3>
-            <span class="role">Staff Operasional / Assistant Manager</span>
-            <div class="date">Jul 2022 – Mei 2024</div>
-            <ul>
-              <li>Membantu manajer dalam merencanakan dan mengawasi kegiatan operasional harian.</li>
-              <li>Mengelola dan membimbing tim kerja agar produktif dan disiplin.</li>
-              <li>Memastikan target dan standar perusahaan tercapai secara konsisten.</li>
-              <li>Menangani keluhan pelanggan serta problem solving internal tim.</li>
-              <li>Membuat laporan operasional dan menggantikan tugas manajer ketika diperlukan.</li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- 2 -->
-        <article class="card reveal" style="--d:.1s">
-          <div class="card-thumb" style="background:#FF5A2E">
-            <svg viewBox="0 0 160 120">
-              <path d="M40 50 L90 30 L90 90 L40 70 Z" fill="#111"/>
-              <rect x="26" y="50" width="18" height="20" rx="4" fill="#111"/>
-              <path d="M48 72 L56 98 L68 98 L62 76" fill="#111"/>
-              <path d="M102 44 Q112 60 102 76" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-              <path d="M114 34 Q130 60 114 86" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-              <rect x="112" y="6" width="40" height="24" rx="10" fill="#fff"/>
-              <path d="M120 28 L116 38 L128 30" fill="#fff"/>
-              <circle cx="124" cy="18" r="2.5" fill="#FF5A2E"/><circle cx="132" cy="18" r="2.5" fill="#FF5A2E"/><circle cx="140" cy="18" r="2.5" fill="#FF5A2E"/>
-            </svg>
-          </div>
-          <div class="card-body">
-            <div><div class="card-title">DPM FEB</div><div class="card-cat">Ketua Fraksi · 2026</div></div>
-            <span class="card-arrow"><svg class="ic"><use href="#i-arrow-ur"/></svg></span>
-          </div>
-          <div class="detail">
-            <h3>Dewan Perwakilan Mahasiswa FEB</h3>
-            <span class="role">Ketua Fraksi Ekonomi Syariah | Anggota Komisi IV</span>
-            <div class="date">2026 – Sekarang</div>
-            <ul>
-              <li>Menjadi jembatan aspirasi mahasiswa dengan birokrasi fakultas.</li>
-              <li>Mengolah data survei dan menyusun rekomendasi kebijakan.</li>
-              <li>Melakukan pengawasan terhadap program kemahasiswaan.</li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- 3 -->
-        <article class="card reveal" style="--d:.2s">
-          <div class="card-thumb" style="background:linear-gradient(135deg,#4B1FB0,#9D3BD8 60%,#FF4FA3)">
-            <svg viewBox="0 0 160 120">
-              <path d="M20 100 L140 100 L128 84 L32 84 Z" fill="#111"/>
-              <path d="M80 18 L88 40 L112 41 L93 55 L100 78 L80 64 L60 78 L67 55 L48 41 L72 40 Z" fill="#D7FF3B" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M24 30 L30 40 M136 30 L130 40 M20 60 L32 60 M140 60 L128 60" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-              <circle cx="30" cy="16" r="4" fill="#FFC83A"/><circle cx="132" cy="14" r="3" fill="#2E8BFF"/>
-            </svg>
-          </div>
-          <div class="card-body">
-            <div><div class="card-title">Sharia Economic Festival</div><div class="card-cat">Ketua Pelaksana · HMJ</div></div>
-            <span class="card-arrow"><svg class="ic"><use href="#i-arrow-ur"/></svg></span>
-          </div>
-          <div class="detail">
-            <h3>HMJ Ekonomi Syariah</h3>
-            <span class="role">Ketua Pelaksana Sharia Economic Festival (SEF) 2025</span>
-            <ul>
-              <li>Memimpin keseluruhan pelaksanaan kegiatan berskala besar.</li>
-              <li>Mengoordinasikan panitia lintas divisi dan sponsor eksternal.</li>
-            </ul>
-            <span class="role">Sekretaris Pelaksana Seminar Karya Ilmiah</span>
-            <ul>
-              <li>Mengelola administrasi organisasi, surat resmi, dan arsip kegiatan.</li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- 4 -->
-        <article class="card reveal" style="--d:.3s">
-          <div class="card-thumb" style="background:#2FC3A0">
-            <svg viewBox="0 0 160 120">
-              <line x1="80" y1="14" x2="80" y2="30" stroke="#111" stroke-width="4"/>
-              <circle cx="80" cy="12" r="6" fill="#D7FF3B" stroke="#111" stroke-width="3"/>
-              <rect x="44" y="30" width="72" height="56" rx="18" fill="#D7FF3B" stroke="#111" stroke-width="4"/>
-              <rect x="56" y="46" width="48" height="22" rx="11" fill="#111"/>
-              <circle cx="70" cy="57" r="5" fill="#2FC3A0"/><circle cx="90" cy="57" r="5" fill="#2FC3A0"/>
-              <rect x="34" y="48" width="10" height="20" rx="4" fill="#111"/><rect x="116" y="48" width="10" height="20" rx="4" fill="#111"/>
-              <rect x="62" y="86" width="36" height="16" rx="5" fill="#111"/>
-              <text x="132" y="34" font-family="Arial" font-weight="700" font-size="16" fill="#fff">AI</text>
-              <path d="M16 80 L22 92 M10 90 L28 84" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="card-body">
-            <div><div class="card-title">UKM UDC</div><div class="card-cat">AI Division Member</div></div>
-            <span class="card-arrow"><svg class="ic"><use href="#i-arrow-ur"/></svg></span>
-          </div>
-          <div class="detail">
-            <h3>UKM UDC — United Development Community</h3>
-            <span class="role">AI Division Member</span>
-            <ul>
-              <li>Aktif sebagai anggota Divisi Artificial Intelligence kampus.</li>
-              <li>Mengembangkan implementasi Generative AI dan Machine Learning.</li>
-              <li>Berkolaborasi dalam proyek AI untuk pendidikan dan produktivitas mahasiswa.</li>
-            </ul>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ========== CERTIFICATES ========== -->
-    <section class="panel" id="certificates">
-      <div class="head-row reveal">
-        <h2 class="title">CERTIFICATES
-          <svg class="squig" viewBox="0 0 52 16"><path d="M2 10 Q8 2 14 9 T26 9 T38 9 T50 6" fill="none" stroke="#D7FF3B" stroke-width="3" stroke-linecap="round"/></svg>
-        </h2>
-      </div>
-      <div class="certs">
-        <div class="cert reveal" style="--d:0s" data-img="sertifikat1.png">
-          <div class="cert-img"><img src="sertifikat1.png" alt="Sertifikat Ketua Pelaksana" loading="lazy" /></div>
-          <div class="cert-body"><span class="cert-tag">Sertifikat 01</span><div class="cert-title">Ketua Pelaksana</div><p class="cert-desc">Sertifikasi Ketua Pelaksana SEF 2025.</p></div>
-        </div>
-        <div class="cert reveal" style="--d:.1s" data-img="sertifikat2.png">
-          <div class="cert-img"><img src="sertifikat2.png" alt="Penghargaan Volunteer BEM FEB" loading="lazy" /></div>
-          <div class="cert-body"><span class="cert-tag">Sertifikat 02</span><div class="cert-title">Volunteer BEM FEB</div><p class="cert-desc">Sertifikat Kepanitiaan PKKMB FEB 2025.</p></div>
-        </div>
-        <div class="cert reveal" style="--d:.2s" data-img="sertifikat3.png">
-          <div class="cert-img"><img src="sertifikat3.png" alt="Kepengurusan HMJ Ekonomi Syariah" loading="lazy" /></div>
-          <div class="cert-body"><span class="cert-tag">Sertifikat 03</span><div class="cert-title">Kepengurusan HMJ ES 2025</div><p class="cert-desc">Staff Anggota Divisi Mikat HMJ Ekonomi Syariah 2025.</p></div>
-        </div>
-        <div class="cert reveal" style="--d:.3s" data-img="sertifikat4.png">
-          <div class="cert-img"><img src="sertifikat4.png" alt="Seminar dan Workshop" loading="lazy" /></div>
-          <div class="cert-body"><span class="cert-tag">Sertifikat 04</span><div class="cert-title">Seminar &amp; Workshop</div><p class="cert-desc">Partisipasi aktif dalam program seminar UKM UDC Untirta.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== GALLERY ========== -->
-    <section class="panel" id="gallery">
-      <div class="head-row reveal">
-        <h2 class="title">MOMENTS
-          <svg class="squig" viewBox="0 0 52 16"><path d="M2 10 Q8 2 14 9 T26 9 T38 9 T50 6" fill="none" stroke="#FF5A2E" stroke-width="3" stroke-linecap="round"/></svg>
-        </h2>
-        <span style="color:var(--muted);font-size:.85rem">Dokumentasi perjalanan &amp; kolaborasi</span>
-      </div>
-      <div class="gallery">
-        <div class="g-item reveal" data-img="gallery1.jpg"><img src="gallery1.jpg" alt="Momen 1" loading="lazy" onerror="this.parentNode.remove()" /></div>
-        <div class="g-item reveal" style="--d:.05s" data-img="gallery2.jpg"><img src="gallery2.jpg" alt="Momen 2" loading="lazy" onerror="this.parentNode.remove()" /></div>
-        <div class="g-item reveal" style="--d:.1s" data-img="gallery3.jpg"><img src="gallery3.jpg" alt="Momen 3" loading="lazy" onerror="this.parentNode.remove()" /></div>
-        <div class="g-item reveal" style="--d:.15s" data-img="gallery4.jpg"><img src="gallery4.jpg" alt="Momen 4" loading="lazy" onerror="this.parentNode.remove()" /></div>
-        <div class="g-item reveal" style="--d:.2s" data-img="gallery5.jpg"><img src="gallery5.jpg" alt="Momen 5" loading="lazy" onerror="this.parentNode.remove()" /></div>
-        <div class="g-item reveal" style="--d:.25s" data-img="gallery6.jpg"><img src="gallery6.jpg" alt="Momen 6" loading="lazy" onerror="this.parentNode.remove()" /></div>
-      </div>
-    </section>
-
-    <!-- ========== CONTACT ========== -->
-    <section class="panel contact reveal" id="contact" style="overflow:visible">
-      <h2 class="cta">LET'S MAKE<br>SOMETHING
-        <span class="circled">DOPE!
-          <svg viewBox="0 0 140 60" preserveAspectRatio="none"><path d="M10 34 C6 12 60 4 104 8 C138 12 140 40 110 50 C80 58 30 56 14 44 C6 38 10 26 24 20" fill="none" stroke="#9D6BFF" stroke-width="3.5" stroke-linecap="round"/></svg>
-        </span>
-      </h2>
-      <div class="vline"></div>
-      <div class="c-list">
-        <a class="c-item" href="mailto:danaalpaiji@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> danaalpaiji@gmail.com</a>
-        <a class="c-item" href="tel:+6285117751203"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg> +62 851 1775 1203</a>
-        <div class="c-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Serang, Banten, Indonesia</div>
-      </div>
-      <div class="socials">
-        <a class="soc magnetic" href="mailto:danaalpaiji@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
-        <a class="soc magnetic" href="https://linkedin.com/in/danaalpaiji" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
-        <a class="soc magnetic" href="cv.pdf" download aria-label="Download CV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg></a>
-      </div>
-      <svg class="mascot float-a" viewBox="0 0 120 120">
-        <path d="M20 110 C10 70 24 36 60 34 C96 32 112 66 104 110 Z" fill="#2E8BFF"/>
-        <path d="M86 40 L92 8 L100 10 L96 38 M98 40 L112 16 L118 20 L104 42" fill="#2E8BFF" stroke="#2E8BFF" stroke-width="6" stroke-linejoin="round"/>
-        <circle cx="48" cy="64" r="9" fill="#fff"/><circle cx="76" cy="64" r="9" fill="#fff"/>
-        <circle cx="50" cy="66" r="4" fill="#111"/><circle cx="78" cy="66" r="4" fill="#111"/>
-        <path d="M50 82 Q62 98 76 82 Z" fill="#111"/>
-        <path d="M14 30 Q20 20 26 30" fill="none" stroke="#FF4FA3" stroke-width="3" stroke-linecap="round"/>
-      </svg>
-    </section>
-  </main>
-
-  <footer>© 2026 <b>DANA.</b> — Crafted with passion, leadership &amp; AI.</footer>
-
-  <!-- ========== MODAL / LIGHTBOX ========== -->
-  <div id="modal" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <button class="close-btn" data-close aria-label="Tutup"><svg class="ic"><use href="#i-x"/></svg></button>
-      <div id="modalContent"></div>
+<section class="s" id="sertifikat">
+  <div class="wrap">
+    <div class="head"><h2 class="cine">Sertifikat</h2><p>Bukti kepanitiaan dan kepengurusan. Klik untuk memperbesar.</p></div>
+    <div class="certs">
+      <button class="cert" data-lb="sertifikat1.png" data-cap="Ketua Pelaksana Sharia Economic Festival 2025"><span class="pic"><img src="sertifikat1.png" loading="lazy" alt="Sertifikat Ketua Pelaksana SEF 2025"></span><span><strong>Ketua Pelaksana SEF</strong><span>Sharia Economic Festival, HMJ Ekonomi Syariah, 2025</span></span></button>
+      <button class="cert" data-lb="sertifikat2.png" data-cap="Panitia PKKMB FEB 2025"><span class="pic"><img src="sertifikat2.png" loading="lazy" alt="Sertifikat panitia PKKMB FEB 2025"></span><span><strong>Panitia PKKMB FEB</strong><span>BEM Fakultas Ekonomi dan Bisnis, 2025</span></span></button>
+      <button class="cert" data-lb="sertifikat3.png" data-cap="Staf Departemen Minat dan Bakat, HMJ Ekonomi Syariah 2025–2026"><span class="pic"><img src="sertifikat3.png" loading="lazy" alt="Sertifikat kepengurusan HMJ Ekonomi Syariah"></span><span><strong>Pengurus HMJ</strong><span>Staf Departemen Minat dan Bakat, periode 2025–2026</span></span></button>
+      <button class="cert" data-lb="sertifikat4.png" data-cap="Panitia Workshop Design Graphic A.S.C.E.N.D. 2026"><span class="pic"><img src="sertifikat4.png" loading="lazy" alt="Sertifikat panitia workshop UKM UDC"></span><span><strong>Panitia workshop desain</strong><span>A.S.C.E.N.D. 2026, UKM Untirta Digital Creative, September 2026</span></span></button>
     </div>
   </div>
-  <div id="lightbox">
-    <button class="close-btn" data-close aria-label="Tutup"><svg class="ic"><use href="#i-x"/></svg></button>
-    <img id="lightboxImg" src="" alt="Preview" />
+</section>
+
+<section class="s gal" id="galeri">
+  <div class="wrap head"><h2 class="cine">Galeri kegiatan</h2><p>Geser untuk melihat semua foto, klik untuk memperbesar.</p></div>
+  <div class="strip" tabindex="0" role="group" aria-label="Galeri foto">
+    <button class="photo" data-lb="gallery1.jpg" data-cap="Bersama tim di taman"><img src="gallery1.jpg" width="1280" height="853" draggable="false" alt="Foto bersama tim di taman"></button>
+    <button class="photo" data-lb="gallery2.jpg" data-cap="Rapat kerja organisasi"><img src="gallery2.jpg" width="1280" height="853" draggable="false" alt="Foto bersama saat rapat kerja organisasi"></button>
+    <button class="photo" data-lb="gallery3.jpg" data-cap="Bersama rekan di area kampus"><img src="gallery3.jpg" width="1280" height="853" draggable="false" alt="Foto bersama rekan di area kampus"></button>
+    <button class="photo" data-lb="gallery4.jpg" data-cap="Foto bersama pengurus"><img src="gallery4.jpg" width="1044" height="696" draggable="false" alt="Foto bersama pengurus berjas merah marun"></button>
+    <button class="photo" data-lb="gallery5.jpg" data-cap="Bersama rekan di halaman gedung"><img src="gallery5.jpg" width="1280" height="960" draggable="false" alt="Enam orang berfoto di halaman gedung"></button>
+    <button class="photo" data-lb="gallery6.jpg" data-cap="Foto bersama peserta kegiatan di aula"><img src="gallery6.jpg" width="1280" height="720" draggable="false" alt="Foto bersama peserta kegiatan di aula"></button>
   </div>
+</section>
 
-  <!-- ========== MUSIC WIDGET ========== -->
-  <div id="music">
-    <div class="disk" id="disk"></div>
-    <div class="m-info">
-      <div class="m-title" id="songTitle">Favorite Track 01</div>
-      <div class="m-artist"><span id="songArtist">Dana's Playlist</span><span class="eq" id="eq"><i></i><i></i><i></i></span></div>
+<section class="s" id="kontak">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 class="cine">Mari membangun sesuatu yang berarti</h2>
+      <p>Saya mencari kesempatan magang di bidang keuangan, administrasi, atau operasional. Terbuka juga untuk berdiskusi tentang proyek digital.</p>
+      <div class="acts"><a class="btn blue" href="mailto:danaalpaiji@gmail.com">Kirim email</a><a class="btn line" href="cv.pdf" download>Unduh CV</a></div>
     </div>
-    <div class="m-btns">
-      <button class="m-btn" id="prevBtn" aria-label="Lagu sebelumnya"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
-      <button class="m-btn main" id="playBtn" aria-label="Putar / jeda"><svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
-      <button class="m-btn" id="nextBtn" aria-label="Lagu berikutnya"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
-    </div>
-    <audio id="audio" preload="none"></audio>
+    <ul class="reach">
+      <li><div><small>Email</small><a href="mailto:danaalpaiji@gmail.com">danaalpaiji@gmail.com</a></div><button class="copy" data-copy="danaalpaiji@gmail.com">Salin</button></li>
+      <li><div><small>Telepon</small><a href="tel:+6283871068503">+62 838-7106-8503</a></div><button class="copy" data-copy="+6283871068503">Salin</button></li>
+      <li><div><small>LinkedIn</small><a href="https://linkedin.com/in/danaalpaiji" target="_blank" rel="noopener noreferrer">linkedin.com/in/danaalpaiji</a></div></li>
+      <li><div><small>Lokasi</small><strong>Serang, Banten, Indonesia</strong></div></li>
+    </ul>
   </div>
+</section>
+</main>
 
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script>
-    const $ = (s, c = document) => c.querySelector(s);
-    const $$ = (s, c = document) => [...c.querySelectorAll(s)];
-    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+<footer><div class="wrap"><span>© 2026 Dana Alpaiji</span><a href="#beranda">Kembali ke atas</a></div></footer>
 
-    /* ---------- loader ---------- */
-    window.addEventListener('load', () => {
-      setTimeout(() => {
-        $('#loader').classList.add('done');
-        document.body.classList.add('loaded');
-        $$('.hero-name .ch').forEach((c, i) => c.style.transitionDelay = (0.15 + i * 0.08) + 's');
-        setTimeout(() => $('#loader').remove(), 1000);
-      }, 900);
-    });
+<dialog id="lb" aria-label="Pratinjau gambar">
+  <div class="lb-top"><span id="lb-n"></span><button class="icon-btn" id="lb-x" aria-label="Tutup"><svg viewBox="0 0 24 24" style="transform:rotate(45deg)"><use href="#i-plus"/></svg></button></div>
+  <div class="lb-mid"><img id="lb-img" alt=""></div>
+  <div class="lb-bot"><span id="lb-cap"></span><div class="lb-nav"><button class="icon-btn" id="lb-p" aria-label="Sebelumnya"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="icon-btn" id="lb-s" aria-label="Berikutnya"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+</dialog>
 
-    /* ---------- smooth scroll (Lenis) ---------- */
-    let lenis = null;
-    if (window.Lenis && !reduceMotion) {
-      lenis = new Lenis({ duration: 1.2, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
-      const raf = time => { lenis.raf(time); requestAnimationFrame(raf); };
-      requestAnimationFrame(raf);
-    }
-    function scrollToTarget(hash) {
-      const el = hash === '#hero' ? 0 : $(hash);
-      if (lenis) lenis.scrollTo(el, { offset: -80 });
-      else if (el === 0) window.scrollTo({ top: 0, behavior: 'smooth' });
-      else el && el.scrollIntoView({ behavior: 'smooth' });
-    }
-    $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-      const h = a.getAttribute('href');
-      if (h.length < 2) return;
-      e.preventDefault();
-      closeMenu();
-      scrollToTarget(h);
-    }));
+<script>
+const SKILLS = {
+  "Web development": [
+    "TAMARA: antarmuka dan integrasi basis data",
+    "Website IMPACT ID",
+    "Website Untirta Digital Creative"
+  ],
+  "Keuangan dan RAB": [
+    "Bendahara Seminar AITHON: RAB, pembukuan di Excel, dan laporan pertanggungjawaban",
+    "Mengoordinasikan anggaran Sharia Economic Festival"
+  ],
+  "Analisis data": [
+    "Mengolah data dan menginterpretasikan hasil regresi dengan Stata di proyek kuliah",
+    "Merangkum masukan mahasiswa menjadi rekomendasi di DPM FEB"
+  ],
+  "Artificial Intelligence": [
+    "Riset dan penerapan AI di Divisi AI UDC",
+    "Mengembangkan TAMARA dengan bantuan AI"
+  ],
+  "UI/UX": [
+    "Dashboard TAMARA untuk Admin, UMKM, dan Mitra",
+    "Antarmuka website IMPACT ID"
+  ],
+  "Pelayanan pelanggan": [
+    "Menawarkan produk Yummy Choice di Indomaret Fresh Ciceri",
+    "Melayani pelanggan dan menangani keluhan di PT Orins Multidaya Indonesia"
+  ],
+  "Kepemimpinan": [
+    "Ketua Pelaksana Sharia Economic Festival 2025",
+    "Ketua Fraksi Ekonomi Syariah di DPM FEB"
+  ],
+  "Administrasi": [
+    "Surat, notulen, dan arsip Seminar Karya Tulis Ilmiah",
+    "Rekap penjualan untuk laporan toko di PT Orins"
+  ],
+  "Komunikasi": [
+    "Menyampaikan aspirasi mahasiswa ke fakultas lewat DPM FEB",
+    "Berkomunikasi dengan sponsor SEF 2025"
+  ]
+};
 
-    /* ---------- fullscreen menu ---------- */
-    const menuBtn = $('#menuBtn'), fullmenu = $('#fullmenu');
-    $$('a', fullmenu).forEach((a, i) => a.style.transitionDelay = (0.25 + i * 0.05) + 's');
-    function closeMenu() {
-      fullmenu.classList.remove('open'); menuBtn.classList.remove('open');
-      lenis && lenis.start();
-    }
-    menuBtn.addEventListener('click', () => {
-      const open = fullmenu.classList.toggle('open');
-      menuBtn.classList.toggle('open', open);
-      if (lenis) open ? lenis.stop() : lenis.start();
-    });
+(() => {
+const $=(q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const swap=fn=>{if(!document.startViewTransition||calm){fn();return null}const v=document.startViewTransition(fn);v.ready.catch(()=>{});return v};
 
-    /* ---------- navbar & parallax on scroll ---------- */
-    const navbar = $('#navbar');
-    const parallax = $$('[data-speed]');
-    let lastY = 0, ticking = false;
-    function onScroll() {
-      const y = window.scrollY;
-      navbar.classList.toggle('scrolled', y > 30);
-      navbar.classList.toggle('hide', y > lastY && y > 400 && !fullmenu.classList.contains('open'));
-      lastY = y;
-      if (!reduceMotion) parallax.forEach(el => el.style.transform = `translate3d(0, ${y * el.dataset.speed}px, 0)`);
-      ticking = false;
-    }
-    window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
+/* Gulir halus */
+let lenis=null;
+addEventListener('load',()=>{if(!calm&&window.Lenis){lenis=new Lenis({lerp:.085,anchors:true,autoRaf:true})}});
 
-    /* ---------- active nav link ---------- */
-    const navLinks = $$('.nav-links a');
-    const secObs = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        if (en.isIntersecting) navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    $$('#hero, main section').forEach(s => secObs.observe(s));
+/* Menu */
+const menu=$('.menu'),nav=$('#nav'),setMenu=o=>{nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o)};
+menu.onclick=()=>setMenu(!nav.classList.contains('open'));
+$$('a',nav).forEach(a=>a.onclick=()=>setMenu(false));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 
-    /* ---------- reveal on scroll ---------- */
-    const revObs = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        if (!en.isIntersecting) return;
-        const el = en.target;
-        el.classList.add('in');
-        revObs.unobserve(el);
-        setTimeout(() => el.style.setProperty('--d', '0s'), 1400); // hover jadi instan setelah reveal
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    $$('.reveal, .reveal-pop').forEach(el => revObs.observe(el));
+/* Kata demi kata menyala */
+{const p=$('.creed');p.innerHTML=p.textContent.trim().split(/\s+/).map(w=>`<i>${w}</i>`).join(' ')}
+const words=$$('.creed i');
+if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -12% 0px'});
+ /* pantau induknya karena judul yang masih terpotong tidak punya area terlihat */
+ $$('.cine').forEach(h=>{const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){h.classList.add('seen');o.disconnect()}},{rootMargin:'0px 0px -12% 0px'});o.observe(h.parentElement)})}
+else $$('.cine').forEach(h=>h.classList.add('seen'));
 
-    /* ---------- counters ---------- */
-    const cntObs = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        if (!en.isIntersecting) return;
-        const el = en.target, target = +el.dataset.target, dec = +(el.dataset.decimal || 0), start = performance.now();
-        (function tick(now) {
-          const t = Math.min((now - start) / 1600, 1), e = 1 - Math.pow(1 - t, 4);
-          el.textContent = (e * target).toFixed(dec);
-          if (t < 1) requestAnimationFrame(tick);
-        })(start);
-        cntObs.unobserve(el);
-      });
-    }, { threshold: 0.6 });
-    $$('.counter').forEach(el => cntObs.observe(el));
+/* Scroll */
+const time=$('.time'),steps=$$('.steps li'),secs=$$('main section[id]'),scenes=$$('.scene'),top_=$('.top');
+let ticking=false;
+function onScroll(){ticking=false;const vh=innerHeight;
+  const max=document.documentElement.scrollHeight-vh;
+  $('.bar').style.transform=`scaleX(${max>0?scrollY/max:0})`;top_.classList.toggle('solid',scrollY>vh*.5);
+  let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<=vh*.35)cur=s.id});
+  $$('a',nav).forEach(a=>a.classList.toggle('on',a.hash==='#'+cur));
+  scenes.forEach((s,i)=>{const n=scenes[i+1];if(n)s.style.setProperty('--q',Math.max(0,Math.min(1,1-n.getBoundingClientRect().top/vh)).toFixed(3))});
+  const c=$('.creed').getBoundingClientRect(),k=(vh*.82-c.top)/(vh*.45);words.forEach((w,i)=>w.classList.toggle('lit',calm||k>i/words.length));
+  const r=time.getBoundingClientRect();time.style.setProperty('--p',Math.max(0,Math.min(1,(vh*.6-r.top)/r.height)));
+  const f=$('.steps').getBoundingClientRect(),q=(vh*.88-f.top)/(vh*.45);
+  steps.forEach((s,i)=>s.classList.toggle('lit',calm||q>i/5+.05));
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',onScroll);onScroll();
 
-    /* ---------- custom cursor (lerped) ---------- */
-    const cursor = $('#cursor'), dot = $('#cursorDot');
-    if (matchMedia('(pointer: fine)').matches) {
-      let mx = -100, my = -100, cx = -100, cy = -100;
-      window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.transform = `translate3d(${mx - 3}px, ${my - 3}px, 0)`; });
-      (function loop() {
-        cx += (mx - cx) * 0.16; cy += (my - cy) * 0.16;
-        const s = cursor.offsetWidth / 2;
-        cursor.style.transform = `translate3d(${cx - s}px, ${cy - s}px, 0)`;
-        requestAnimationFrame(loop);
-      })();
-      $$('a, button, .card, .cert, .g-item, .reel, .skill').forEach(el => {
-        el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
-        el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
-      });
-    }
+/* Gambar proyek miring mengikuti kursor, tombol tertarik ke kursor */
+if(!calm){$$('.shot').forEach(s=>{const im=$('img',s);
+  s.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;im.style.transform=`scale(1.08) rotateY(${x*6}deg) rotateX(${-y*6}deg)`});
+  s.addEventListener('pointerleave',()=>im.style.transform='')});
+ $$('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.14}px,${(e.clientY-r.top-r.height/2)*.2}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')})}
 
-    /* ---------- magnetic buttons ---------- */
-    if (!reduceMotion && matchMedia('(pointer: fine)').matches) {
-      $$('.magnetic').forEach(el => {
-        el.style.transition = 'background .35s, color .35s, border-color .35s, box-shadow .35s, transform .5s cubic-bezier(0.22,1,0.36,1)';
-        el.addEventListener('mousemove', e => {
-          const r = el.getBoundingClientRect();
-          const x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
-          el.style.transform = `translate(${x * 0.25}px, ${y * 0.35}px)`;
-        });
-        el.addEventListener('mouseleave', () => el.style.transform = '');
-      });
+/* Keahlian */
+const list=$('.skill-list'),proof=$('.proof');
+function skill(n){$$('.skill').forEach(b=>b.setAttribute('aria-pressed',b.textContent===n));const u=el('ul');SKILLS[n].forEach((t,i)=>{const l=el('li','',t);l.style.setProperty('--i',i);u.append(l)});proof.replaceChildren(el('h3','',n),u)}
+Object.keys(SKILLS).forEach(n=>{const b=el('button','skill',n);b.onclick=()=>skill(n);list.append(b)});skill('Web development');
 
-      /* hero mouse parallax for doodles + portrait */
-      const hero = $('#hero'), doodles = $$('[data-mouse]', hero), portrait = $('#portrait');
-      let tx = 0, ty = 0, px = 0, py = 0;
-      hero.addEventListener('mousemove', e => {
-        tx = (e.clientX / innerWidth - 0.5); ty = (e.clientY / innerHeight - 0.5);
-      });
-      (function heroLoop() {
-        px += (tx - px) * 0.06; py += (ty - py) * 0.06;
-        doodles.forEach(d => d.style.translate = `${px * d.dataset.mouse}px ${py * d.dataset.mouse}px`);
-        portrait.style.translate = `${px * -14}px ${py * -10}px`;
-        requestAnimationFrame(heroLoop);
-      })();
-    }
+/* Saring pengalaman */
+const items=$$('.time>li');items.forEach((l,i)=>l.style.viewTransitionName='xp'+i);
+$$('.filters button').forEach(b=>b.onclick=()=>{const v=swap(()=>{$$('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));items.forEach(l=>l.hidden=b.dataset.f!=='semua'&&l.dataset.k!==b.dataset.f&&!(b.dataset.f==='kerja'&&l.dataset.k==='parttime'))});v?v.finished.then(onScroll):onScroll()});
 
-    /* ---------- highlight reel slideshow ---------- */
-    const reel = $('#reel'), dotsWrap = $('#reelDots');
-    let slide = 0;
-    function slides() { return $$('img', reel); }
-    function buildDots() {
-      dotsWrap.innerHTML = slides().map((_, i) => `<i class="${i === slide ? 'on' : ''}"></i>`).join('');
-    }
-    setTimeout(buildDots, 300);
-    setInterval(() => {
-      const s = slides(); if (s.length < 2) return;
-      s[slide % s.length].classList.remove('on');
-      slide = (slide + 1) % s.length;
-      s[slide].classList.add('on');
-      buildDots();
-    }, 4000);
-    reel.addEventListener('click', () => { const s = slides(); if (s.length) openLightbox(s[slide % s.length].getAttribute('src')); });
+/* Lightbox */
+const lb=$('#lb'),img=$('#lb-img');let set=[],at=0;
+function view(i){at=(i+set.length)%set.length;const b=set[at];img.src=b.dataset.lb;img.alt=b.dataset.cap;$('#lb-cap').textContent=b.dataset.cap;$('#lb-n').textContent=`${at+1} dari ${set.length}`;if(!calm)img.animate([{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})}
+$$('.certs,.strip').forEach(g=>$$('[data-lb]',g).forEach((b,i,all)=>b.onclick=()=>{set=all;view(i);lb.showModal();lenis&&lenis.stop()}));
+lb.addEventListener('close',()=>lenis&&lenis.start());$('#lb-x').onclick=()=>lb.close();$('#lb-p').onclick=()=>view(at-1);$('#lb-s').onclick=()=>view(at+1);
+lb.onkeydown=e=>{if(e.key==='ArrowLeft')view(at-1);if(e.key==='ArrowRight')view(at+1)};
+$('.lb-mid').onclick=e=>{if(e.target!==img)lb.close()};
 
-    /* ---------- modal (experience) ---------- */
-    const modal = $('#modal');
-    $$('.card').filter(c => $('.detail', c)).forEach(c => c.addEventListener('click', () => {
-      $('#modalContent').innerHTML = $('.detail', c).innerHTML;
-      modal.classList.add('open'); lenis && lenis.stop();
-    }));
+/* Geser galeri */
+{const s=$('.strip');let x0=null,l0=0,moved=false;
+ s.addEventListener('pointerdown',e=>{moved=false;if(e.pointerType==='mouse'&&e.button===0){x0=e.clientX;l0=s.scrollLeft}});
+ addEventListener('pointermove',e=>{if(x0===null)return;const d=e.clientX-x0;if(Math.abs(d)>6){moved=true;s.classList.add('drag')}if(moved)s.scrollLeft=l0-d});
+ addEventListener('pointerup',()=>{x0=null;s.classList.remove('drag')});
+ s.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true)}
 
-    /* ---------- lightbox ---------- */
-    const lightbox = $('#lightbox');
-    function openLightbox(src) { $('#lightboxImg').src = src; lightbox.classList.add('open'); lenis && lenis.stop(); }
-    function closeOverlays() { modal.classList.remove('open'); lightbox.classList.remove('open'); lenis && lenis.start(); }
-    $$('.cert, .g-item').forEach(el => el.addEventListener('click', () => openLightbox(el.dataset.img)));
-    [modal, lightbox].forEach(o => o.addEventListener('click', e => { if (e.target === o || e.target.hasAttribute('data-close')) closeOverlays(); }));
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeOverlays(); closeMenu(); } });
+/* Salin kontak */
+$$('.copy').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Tersalin'}catch{b.textContent='Gagal, salin manual'}setTimeout(()=>b.textContent='Salin',1800)});
 
-    /* ---------- soft skill marquee: duplicate for seamless loop ---------- */
-    const track = $('#softTrack'); track.innerHTML += track.innerHTML;
+/* Musik: song1.mp3, song2.mp3, song3.mp3 */
+{const a=$('#audio'),box=$('.music'),tr=$('#track'),pl=$('#play');let n=0;
+ const icon=p=>{pl.innerHTML=`<svg viewBox="0 0 24 24"><path d="${p?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4v16l13-8z'}" fill="currentColor"/></svg>`;pl.setAttribute('aria-label',p?'Jeda musik':'Putar musik');box.classList.toggle('on',p)};
+ const load=()=>{a.src=`song${n+1}.mp3`;tr.textContent='Lagu '+(n+1)},start=()=>a.play().catch(e=>{if(e.name!=='AbortError'){tr.textContent='Lagu tidak ditemukan';icon(false)}});
+ pl.onclick=()=>{if(a.paused){if(!a.getAttribute('src'))load();start()}else a.pause()};
+ $('#next').onclick=a.onended=()=>{n=(n+1)%3;load();start()};a.onplay=()=>icon(true);a.onpause=()=>icon(false)}
 
-    /* ---------- music player ---------- */
-    const playlist = [
-      { title: 'Favorite Track 01', artist: "Dana's Playlist #1", file: 'song1.mp3' },
-      { title: 'Favorite Track 02', artist: "Dana's Playlist #2", file: 'song2.mp3' },
-      { title: 'Favorite Track 03', artist: "Dana's Playlist #3", file: 'song3.mp3' }
-    ];
-    const audio = $('#audio'), playIcon = $('#playIcon');
-    const PLAY = '<path d="M8 5v14l11-7z"/>', PAUSE = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
-    let track_i = 0;
-    function load(i) { audio.src = playlist[i].file; $('#songTitle').textContent = playlist[i].title; $('#songArtist').textContent = playlist[i].artist; }
-    function setPlaying(on) { playIcon.innerHTML = on ? PAUSE : PLAY; $('#disk').classList.toggle('playing', on); $('#eq').classList.toggle('on', on); }
-    function play() { audio.play().then(() => setPlaying(true)).catch(err => console.log('Audio error:', err)); }
-    load(track_i);
-    $('#playBtn').addEventListener('click', () => audio.paused ? play() : (audio.pause(), setPlaying(false)));
-    $('#nextBtn').addEventListener('click', () => { track_i = (track_i + 1) % playlist.length; load(track_i); play(); });
-    $('#prevBtn').addEventListener('click', () => { track_i = (track_i - 1 + playlist.length) % playlist.length; load(track_i); play(); });
-    audio.addEventListener('ended', () => $('#nextBtn').click());
-  </script>
+/* Hero: gerhana, kabut, dan bara (WebGL). Klik untuk gelombang kejut. */
+{const hero=$('.hero'),cv=$('canvas',hero),por=$('.portrait'),gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'});
+ const fs=`precision highp float;uniform vec2 r,c,m;uniform float t,R,s,o;
+ float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+ float F(vec2 p){float a=.5,v=0.;for(int i=0;i<4;i++){v+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return v;}
+ void main(){vec2 p=(gl_FragCoord.xy-c)/r.y;float d=length(p);vec2 u=p/max(d,.001);
+  float ray=F(u*3.2+vec2(d*1.5-t*.10,t*.05)),fine=F(u*11.+vec2(-t*.06,d*3.));
+  float out_=smoothstep(R-.002,R+.003,d);
+  float cor=exp(-(d-R)*(9.-ray*6.))*(.25+ray*.9+fine*.35)*out_*o;
+  float side=.35+.65*pow(max(dot(u,normalize(m+vec2(.35,.5))),0.),3.);
+  float rim=exp(-abs(d-R)*150.)*side*o;
+  vec3 col=vec3(.018,.03,.026);
+  col+=vec3(.05,.62,.42)*cor*.95+vec3(.75,1.,.9)*pow(cor,3.)*.6+vec3(.85,1.,.94)*rim*1.7;
+  vec2 q=gl_FragCoord.xy/r.y;float w=F(q*2.1+vec2(t*.05,-t*.03)+F(q*3.+t*.04));
+  float low=smoothstep(.85,.0,q.y);col+=vec3(.03,.21,.155)*w*w*low*2.2*(.35+o*.65);
+  col*=mix(1.,.25+.75*w*1.5,.55);
+  for(int i=0;i<3;i++){float k=float(i);vec2 g=q*(7.+k*5.)+vec2(sin(t*.3+k)*.4+m.x*(.2+k*.15),-t*(.35+k*.18));vec2 id=floor(g);float z=h(id+k*17.);
+   vec2 e=fract(g)-.5-vec2(sin(z*40.+t*.7),cos(z*70.+t*.5))*.3;col+=step(.8,z)*vec3(.35,1.,.75)*smoothstep(.045,.0,length(e))*(.35+.65*sin(t*1.5+z*50.))*.7*o;}
+  float sh=exp(-abs(d-R-s*.95)*26.)*exp(-s*2.4)*step(.0,s)*out_;col+=vec3(.25,.95,.7)*sh;
+  col+=(h(gl_FragCoord.xy+t)-.5)*.014;gl_FragColor=vec4(col,1.);}`;
+ if(gl){const mk=(ty,src)=>{const x=gl.createShader(ty);gl.shaderSource(x,src);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(x));return x},pr=gl.createProgram();
+  gl.attachShader(pr,mk(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+  if(gl.getProgramParameter(pr,gl.LINK_STATUS)){gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'a');gl.vertexAttribPointer(gl.getAttribLocation(pr,'a'),2,gl.FLOAT,false,0,0);
+   const U=x=>gl.getUniformLocation(pr,x),ur=U('r'),uc=U('c'),um=U('m'),ut=U('t'),uR=U('R'),us=U('s'),uo=U('o');
+   let q=Math.min(devicePixelRatio||1,1.5)*.75,W,H,cx,cy,Rd,mx=0,my=0,tx=0,ty=0,shock=-1e9,seen=true,raf=0,t0=performance.now(),last=0,slow=0;
+   const size=()=>{W=hero.clientWidth;H=hero.clientHeight;cv.width=Math.round(W*q);cv.height=Math.round(H*q);gl.viewport(0,0,cv.width,cv.height);const ph=por.offsetHeight,narrow=W<=860;cx=W/2;cy=H-por.offsetTop-ph*.2;Rd=ph*(narrow?.36:.3)/H;gl.uniform2f(ur,cv.width,cv.height);gl.uniform1f(uR,Rd)};
+   const paint=now=>{const T=(now-t0)/1000;mx+=(tx-mx)*.05;my+=(ty-my)*.05;gl.uniform2f(uc,(cx-mx*14)*q,(cy-my*10)*q);gl.uniform2f(um,mx,my);gl.uniform1f(ut,T+20);gl.uniform1f(us,(now-shock)/1000);const k=calm?1:Math.min(1,T/2.2);gl.uniform1f(uo,1-Math.pow(1-k,3));gl.drawArrays(gl.TRIANGLES,0,3);por.style.transform=`translate(${mx*10}px,${-my*5}px)`};
+   const loop=now=>{raf=0;if(!seen||document.hidden)return;
+    /* turunkan resolusi otomatis di perangkat lambat */
+    if(last&&now-last>30&&now-last<400){if(++slow>25&&q>.35){q*=.75;slow=0;size()}}else if(slow)slow--;last=now;paint(now);raf=requestAnimationFrame(loop)};
+   const go=()=>{if(!raf&&!calm){last=0;raf=requestAnimationFrame(loop)}};
+   size();paint(calm?t0+3000:t0);cv.classList.add('ready');new ResizeObserver(()=>{size();if(calm)paint(t0+3000)}).observe(hero);
+   if(!calm){new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)go()}).observe(hero);document.addEventListener('visibilitychange',go);
+    hero.addEventListener('pointermove',e=>{tx=e.clientX/W*2-1;ty=1-e.clientY/H*2});
+    hero.addEventListener('click',e=>{if(!e.target.closest('a'))shock=performance.now()});setTimeout(()=>shock=performance.now(),1100);go()}
+  }}}
+})();
+</script>
 </body>
 </html>
